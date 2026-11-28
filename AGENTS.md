@@ -1,6 +1,6 @@
 # AiT — Agent 导读
 
-**AiT** 是一套 Go **工具箱**（模块 `github.com/os-artificer/AiT`）。已发布二进制：**`ait`**（Agent 交互入口 + 工具箱 shell）、**`aitssh`**（SSH；插件 `ssh`；文档与包名 aissh；**无 AI**）、**`aitimg`** / **`aitlog`** / **`aithost`**、**`aitkeep`**（插件 `keep`）、以及 **`aitvid`**（插件 `vid`）。目录布局遵循 [golang-standards/project-layout](https://github.com/golang-standards/project-layout)。
+**AiT** 是一套 Go **工具箱**（模块 `github.com/os-artificer/AiT`）。已发布二进制：**`ait`**（默认工具箱 shell；`ait agent` 进 Loop）、**`aitssh`**（SSH；插件 `ssh`；文档与包名 aissh；**无 AI**）、**`aitimg`** / **`aitlog`** / **`aithost`**、**`aitkeep`**（插件 `keep`）、以及 **`aitvid`**（插件 `vid`）。目录布局遵循 [golang-standards/project-layout](https://github.com/golang-standards/project-layout)。
 
 ## 构建与测试
 
@@ -12,8 +12,9 @@ make fmt         # go fmt ./...
 make test-cross  # 五平台 go build ./...（linux/darwin/windows）
 make test-e2e-smoke  # pytest @smoke，含仓内 testenv-mock（无需真实主机）
 make test-e2e-mock   # GitHub CI 全量 e2e，对 testenv-mock（`AIT_TEST_USE_MOCK=1`）
-./bin/ait           # Agent Loop（默认）或插件分发
-./bin/ait shell     # 工具箱 REPL（install/update/upgrade）
+./bin/ait           # 工具箱 shell（ait>）或插件分发
+./bin/ait shell     # 同一工具箱 REPL（install/update/upgrade）
+./bin/ait agent     # Agent Loop
 ./bin/aitssh       # 运行 SSH 工具
 ./bin/aitimg       # 运行图片元数据工具
 ./bin/aitlog       # 运行日志查看工具
@@ -138,7 +139,7 @@ make test-e2e-mock   # GitHub CI 全量 e2e，对 testenv-mock（`AIT_TEST_USE_M
 | `config` | `cmd.go`、`help.go`、`subregistry/`、`shared/`；嵌套 `set`、`get`、`init`、`view`、`edit`、`validate` |
 | `meta` | `exec.go` — `Execute`、`SetExecutorWriters`（由 `init_hooks.go` 接线；SSH 内 CRLF stdout） |
 
-Ops AI 管理命令位于 **`internal/ait/agent/`**（不在 `internal/ssh`）。Agent Loop 内核：**`internal/pkg/agentcore`**；交互入口：**`ait`** / **`ait agent`**，经 **`internal/ait/router`** + **`internal/ait/loop`**。
+Ops AI 管理命令位于 **`internal/ait/agent/`**（不在 `internal/ssh`）。Agent Loop 内核：**`internal/pkg/agentcore`**；交互入口：**`ait agent`**，经 **`internal/ait/router`** + **`internal/ait/loop`**（裸 **`ait`** 为工具箱 shell）。
 
 ### `internal/pkg/ssh/client` 文件布局
 
@@ -180,8 +181,8 @@ Ops AI 管理命令位于 **`internal/ait/agent/`**（不在 `internal/ssh`）�
 ## CLI 速查
 
 ```text
-ait                                      # Agent Loop；未配置 AI 时退出并提示 Try: ait agent config set
-ait agent [--plain] [goal...]            # 交互式 Agent Loop（TTY 默认 TUI）
+ait                                      # ait> 工具箱 REPL（同 ait shell）
+ait agent [--plain] [goal...]            # 交互式 Agent Loop（TTY 默认 TUI；未配置 AI → Try）
 ait shell                                # ait> 工具箱 REPL（install/update/upgrade）
 ait> install [plugin...]                 # GitHub Release → 安装目录（无参则装全部官方插件）
 ait> update [plugin...]                  # 仅更新已安装的官方插件
@@ -204,7 +205,7 @@ aitssh put [ssh-flags] <paths...>
 aitssh config init|view|edit|validate|set|get <key> [<value>]
 ```
 
-提示符：`ait>`（`ait shell`）；Agent Loop 经裸 `ait` / `ait agent` / `ait agent connect`（plain 或 TUI；确认 `y`/`c`/`s`/`n`；只读自动执行）；`AiT>`（`aitssh shell`）。SSH 远端交互用原生 shell PS1；`AiT Local>`（`!ait local`）。在 SSH（`aitssh`）内：`!ait help`；`!ait <subcmd>` 走本地 CLI；**没有** `!ait ai` / `!!` AI 入口 — 请用 `ait agent connect` 或 `ait agent`。另有 `!ait local` / `remote`；`!ait suspend`；`!ait chain [on|off]` 用于多跳 SSH 上的 PTY 管道注入。嵌套 connect/`load` 用 `aitssh shell`（远端 `exit` 后回到 `AiT>`）。合并门禁：[change-acceptance.mdc](.cursor/rules/change-acceptance.mdc)（**OA\***、**AG\***、**AC-V4\***、**R1–R14**、**D\***、**S\***、**B1–B7**、**H0a–H4d**）。
+提示符：`ait>`（裸 `ait` / `ait shell`）；Agent Loop 经 `ait agent` / `ait agent connect`（plain 或 TUI；确认 `y`/`c`/`s`/`n`；只读自动执行）；`AiT>`（`aitssh shell`）。SSH 远端交互用原生 shell PS1；`AiT Local>`（`!ait local`）。在 SSH（`aitssh`）内：`!ait help`；`!ait <subcmd>` 走本地 CLI；**没有** `!ait ai` / `!!` AI 入口 — 请用 `ait agent connect` 或 `ait agent`。另有 `!ait local` / `remote`；`!ait suspend`；`!ait chain [on|off]` 用于多跳 SSH 上的 PTY 管道注入。嵌套 connect/`load` 用 `aitssh shell`（远端 `exit` 后回到 `AiT>`）。合并门禁：[change-acceptance.mdc](.cursor/rules/change-acceptance.mdc)（**OA\***、**AG\***、**AC-V4\***、**R1–R14**、**D\***、**S\***、**B1–B7**、**H0a–H4d**）。
 
 ## 注意点
 

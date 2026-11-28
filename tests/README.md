@@ -45,7 +45,7 @@ make test-e2e         # 填好 config.local.yaml 后的本地全量
 | `AIT_TEST_SSH_INNER_HOST` | 覆盖 `ssh.inner.host` |
 | `AIT_TEST_DEEPSEEK_KEY` | 覆盖 `ai.deepseek_key` |
 | `AIT_KEYRING_FILE_PASSWORD` | 密钥环文件后端密码 |
-| `AIT_AI_EXPERIMENTAL` | 遗留环境变量（可选）；Agent 默认由 `ait` / `ait agent` 开启 |
+| `AIT_AI_EXPERIMENTAL` | 遗留环境变量（可选）；Agent 默认由 `ait agent` 开启 |
 | `AIT_TEST_USE_MOCK` | 将仓内 `testenv-mock` 注入为 `ssh.primary`，并对它跑 `@ssh` |
 
 ## 运行

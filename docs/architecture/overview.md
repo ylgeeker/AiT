@@ -10,7 +10,7 @@ Go 命令行工具箱，模块路径 `github.com/os-artificer/AiT`。
 
 已发布工具（二进制 / 插件；文档里常用 aissh 等产品标题）：
 
-- `ait`：Agent 入口。无参 `ait` / `ait agent` 进 Loop；`ait shell` 为工具箱 REPL；顶层分发插件（`ait ssh`、`ait log`、`ait img`、`ait host`、`ait keep`、`ait vid`）。
+- `ait`：工具箱入口。无参 `ait` / `ait shell` 进工具箱 REPL；`ait agent` 进 Loop；顶层分发插件（`ait ssh`、`ait log`、`ait img`、`ait host`、`ait keep`、`ait vid`）。
 - `aitssh`（`ssh`）：SSH 客户端，会话持久化、传输、shell / meta（无 AI 子树）；包名 `aissh`。
 - `aitimg`（`img`）：图像 EXIF / GPS / Nominatim 逆地理。
 - `aitlog`（`log`）：系统日志查看与搜索（Linux / macOS / Windows），优先系统工具，有内置回退。
