@@ -15,4 +15,5 @@
 
 ## aihost
 
+- 【Added】`aithost users`：当前会话、成功登录与失败登录（`--kind session|login|failed|all`；`--user` / `--since` / `--limit` / `--json`）。共享库 `internal/pkg/hostlogin`。读 btmp/Security 常需提权；不打印口令。
 - 【Added】`aithost net --conn` 列出连接。表上有 PROTO、STATE、LOCAL、REMOTE、PID、PROCESS、AGE 和 CREATED。

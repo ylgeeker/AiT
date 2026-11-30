@@ -7,15 +7,16 @@ cmd/host/main.go
   → internal/host（包名 aihost：Run、Execute、WriteRootHelp）
        → registry（包装 internal/pkg/subregistry）← OCP 注册
        → top（默认空 argv 路由，且已注册）
-       → cpu / mem / disk / net / proto / proc / snapshot / sources / version
+       → cpu / mem / disk / net / proto / proc / users / snapshot / sources / version
        → shared（旗标门面；不注册）
   → internal/pkg/hoststats   （Collector、Section、进程排序 / 限制、ListConnections）
+  → internal/pkg/hostlogin   （List/Query：session/login/failed；平台 utmp 或命令回退）
   → internal/pkg/hostdash    （Panel + sparkline；不依赖 Bubble Tea 的原语）
   → internal/pkg/buildinfo
 ```
 
 导入方向：`cmd` → `internal/host` → `internal/pkg/*`。  
-`hoststats` 与 `hostdash` 不得导入 `internal/host` 或 `cobra`。
+`hoststats`、`hostlogin` 与 `hostdash` 不得导入 `internal/host` 或 `cobra`。
 
 ### 注册（OCP）
 
@@ -52,6 +53,7 @@ cmd/host/main.go
 - `KillProc(pid, force)` 发送 SIGTERM 或 SIGKILL（Windows：Terminate / Kill）。
 - `Section` 策略：CPU / Mem / Disk / Net / Proto / Proc 的 Human + JSON。
 - `ListConnections` / `ConnQuery` 支撑 `aithost net --conn`（gopsutil 的 tcp / udp / inet；先排序再限制；`--listen` 仅为 TCP LISTEN；`--port` 匹配本地或远端，默认 proto 为 tcp）。Linux 的 AGE / CREATED 优先用 `/proc/<pid>/fd` 的 Ctim；失败时可用 nf_conntrack 的 `delta-time`（CREATED ≈ now−delta）。状态别名（例如 Windows 的 `SYN_RECEIVED`）归一到 Linux 规范名；`DELETE` 与 `CLOSE` 保持区分。不嵌入 `Snapshot` 或 `top`。
+- `hostlogin.List` / `Query` 支撑 `aithost users`：`session` / `login` / `failed`（及 `all` 合并后按时间降序再 `--limit`）。Linux 优先读 utmp/wtmp/btmp（排除 BOOT/runlevel），失败则回退 `who`/`last`/`lastb`；Darwin 用命令；Windows 用 `query user` 与 Security 4624/4625。JSON 信封 `{time,records}`。不进入 `sources` 指标列表，也不进 `top`。
 - `shared.WatchEvery` / `shared.WatchSeparator` 支撑分段 watch 与 `net --conn --watch`（人类可读样本用 `---`；JSON 无分隔符）。`snapshot` 也绑定了 `--watch` / `--interval`。
 
 ### hostdash
@@ -63,4 +65,4 @@ cmd/host/main.go
 
 ### 验收 ID
 
-见 change-acceptance.mdc：**AH1–AH81**。
+见 change-acceptance.mdc：**AH1–AH81**、**HU1–HU12**（`users` / `hostlogin`）。

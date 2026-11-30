@@ -65,7 +65,8 @@ make test-e2e-mock   # GitHub CI 全量 e2e，对 testenv-mock（`AIT_TEST_USE_M
 | `internal/pkg/pluginbin/` | 已发现插件的 `ExecPath` + 可选 Runner（TTY Restore） |
 | `internal/img/` | `aiimg` CLI（包 **`aiimg`**：`Run`、`Execute`、help、version ldflags） |
 | `internal/log/` | `ailog` CLI（包 **`ailog`**：`Run`、`Execute`、view/search/sources/version） |
-| `internal/host/` | `aihost` CLI（包 **`aihost`**：`Run`、`Execute`、top/cpu/mem/disk/net/proto/proc/snapshot） |
+| `internal/host/` | `aihost` CLI（包 **`aihost`**：`Run`、`Execute`、top/cpu/mem/disk/net/proto/proc/users/snapshot） |
+| `internal/pkg/hostlogin/` | `aithost users`：session/login/failed 登录记录 |
 | `internal/pkg/logsrc/` | 系统日志源、过滤器、原生/内置后端、链式解析 |
 | `internal/pkg/hoststats/` | 主机 CPU/mem/disk/net/进程采样与 Section 格式化 |
 | `internal/pkg/hostdash/` | aihost 仪表盘 Panel 原语（sparkline） |

@@ -787,6 +787,23 @@ Loopback mocks for required external services (no real hosts or personal infra).
 | AH80 | 进程名 Name 空时 cmdline basename 回退 | `TestProcessDisplayName_Fallback` |
 | AH81 | `net --conn --port` 表头含 CREATED | `TestCLI_NetConnPort` |
 
+### HU* 明细（`aithost users` / `hostlogin`）
+
+| ID | 验收行为 | 自动化测试 |
+|----|----------|---|
+| HU1 | 根 help / `users --help` 含 Usage/Flags/Examples | `TestWriteRootHelp`、`TestCLI_UsersHelp` |
+| HU2 | `--kind session` 可空表（无会话）exit 0 | `TestCLI_UsersSessionEmptyOK`、`TestList_SessionKindOK` |
+| HU3 | `--kind failed`：无权限/无源 → sentinel + Try 或 notice+空 | `TestListWith_AllSourcesFailed`、CLI notices |
+| HU4 | `--user` / `--limit` 作用于 login（及 all 合并后） | `TestFilterSortLimit_UserAndSince`、`TestCLI_UsersLoginLimitUser` |
+| HU5 | `--json` 信封 `{time,records}` | `TestCLI_UsersJSON`、`TestWriteRecordsJSON_Envelope` |
+| HU6 | `make test-cross` 编译 hostlogin | merge gate |
+| HU7 | users 包无兄弟 import；仅 all blank-import | `TestCommandPackages_NoSiblingImports`、`TestRegistryAll_BlankImportsCommands` |
+| HU8 | `host users` / `aithost users` Classify = Read | `TestClassify_ToolboxRead` |
+| HU9 | 非法 `--kind`、坏 `--since` → errhint Try | `TestCLI_UsersBadKind`、`TestCLI_UsersBadSince` |
+| HU10 | `--kind all`：合并按时间降序后截断 limit | `TestFilterSortLimit_AllMergeDescThenLimit`、`TestListWith_PartialFailureNotice` |
+| HU11 | login 不含 BOOT/runlevel 行 | `TestParseLastLines_SkipsBoot`、`TestParseUtmpFile_SkipsBootKeepsUser`、`TestList_LoginExcludesBoot` |
+| HU12 | guide 含权限/提权说明 | `TestGuide_UsersPrivilege` |
+
 ### AT* / AP* 明细（`ait` toolbox REPL + 插件发现）
 
 | ID | 验收行为 | 自动化测试 |
@@ -852,6 +869,7 @@ Loopback mocks for required external services (no real hosts or personal infra).
 - [ ] MS1–MS23：in-repo testenv-mock SSH+HTTP 成功与错误路径 + CI 全量 mock e2e（见 **MS\*** 明细；`docs/architecture/testenv-mock.md`）
 - [ ] AT* / AP*：`ait` toolbox REPL + 插件发现（见 **AT\*** / **AP\*** 明细；含 **AT30a–f** Tab 首词补全、**AT31–AT48** install/update/upgrade；**OA9–OA10**）
 - [ ] AH1–AH81：`aihost` 主机监控（见 **AH\*** 明细；含 **AH64–AH81** `net --conn`）
+- [ ] HU1–HU12：`aithost users` / `hostlogin`（见 **HU\*** 明细）
 - [ ] OA1–OA17：Ops AI Agent 正向（见 **OA\***）；OA14 替代原 R15
 - [ ] OA20–OA25：aitssh 去 AI 负向（`aitssh ai` / `!!` AI / `!ait ai` 移除）
 - [ ] EX1–EX3：config 包实验门禁 SSOT；EX4+ 见 **EX\***；agentcore 边界（EX8/AC-V4）
@@ -1111,6 +1129,7 @@ aitssh hostA                    # 无 --save
 | EX* | AI 实验门禁（EX1–EX3 config；EX4+；EX5–EX6/11–12 删） | `TestAIExperimental_*`、`TestOpsAI_ExperimentalDisabled`、`TestAgentcore_NoProductImports` |
 | LG* | `ailog` CLI 查看/搜索系统日志 | `TestWriteRootHelp`、`TestCLI_BuiltinFileSearch`、`TestCLI_SearchRequiresKeyword`、`TestCLI_Sources`、`TestCLI_FollowExpr`、`TestCLI_SearchExprOnly` |
 | AH* | `aihost` 主机监控 CLI / top 仪表盘（含 **AH64–AH81** `net --conn`） | `TestWriteRootHelp`、`TestCLI_Snapshot`、`TestCLI_Proc`、`TestCLI_NetConn`、… |
+| HU* | `aithost users` / `hostlogin`（session/login/failed） | `TestCLI_UsersHelp`、`TestCLI_UsersJSON`、`TestClassify_ToolboxRead`、`TestGuide_UsersPrivilege`、… |
 | AT* / AP* | `ait` toolbox REPL + 插件发现 + install/update/upgrade | `TestExecuteWriters_*`、`TestExecuteLine_*`、`TestWithAbsorbedInterrupt_*`、`TestDiscover_*`、`TestWriteManifest_Builtin`、`TestCompleteFirstToken_*`、`TestReadLine_NilCompleterInsertsTab`、`TestPlan*`、`TestExecute_*`（aitrelease）、`TestExecuteLine_Install*`、`TestWriteManageHelp_*`、`TestOfficialPluginNames_ManifestsAligned` |
 | MS* | in-repo testenv-mock（SSH+SFTP / OpenAI / Ollama / Nominatim）+ CI `test-e2e-mock` | `TestSSH_*`、`TestDial_*`、`TestGetPut_MockRoundtrip`、`TestReverse_Mock*`、`TestFetchTags_Mock*`、`TestAssist_MockHTTP_*`、`TestHTTP_*`、`TestSSH_InteractiveEcho`；pytest `test_mock_ssh.py` / `test_mock_http.py` / `test_connect_flags.py` / `@ssh` against mock |
 | PG* | `internal/pkg/pager` less-like 分页 | `TestPage_Passthrough`、`TestViewport_Scroll`、`TestViewport_Search` |

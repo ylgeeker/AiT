@@ -14,7 +14,7 @@ Go 命令行工具箱，模块路径 `github.com/os-artificer/AiT`。
 - `aitssh`（`ssh`）：SSH 客户端，会话持久化、传输、shell / meta（无 AI 子树）；包名 `aissh`。
 - `aitimg`（`img`）：图像 EXIF / GPS / Nominatim 逆地理。
 - `aitlog`（`log`）：系统日志查看与搜索（Linux / macOS / Windows），优先系统工具，有内置回退。
-- `aithost`（`host`）：CPU / 内存 / 磁盘 / 网络 / 协议 / 进程监视（Bubble Tea）。
+- `aithost`（`host`）：CPU / 内存 / 磁盘 / 网络 / 协议 / 进程监视（Bubble Tea）；`users` 会话与登录历史。
 - `aitkeep`（`keep`）：进程监管；`GET /ping`；CPU / 内存 / 磁盘限制。
 - `aitvid`（`vid`）：视频 OCR / 可选 VLM 检索；命中关键帧落盘。
 

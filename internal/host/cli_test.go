@@ -37,7 +37,7 @@ func TestWriteRootHelp(t *testing.T) {
 	out := buf.String()
 	for _, want := range []string{
 		"Usage:", "Commands:", "Examples:",
-		"top", "cpu", "mem", "disk", "net", "proto", "proc", "snapshot", "sources", "version",
+		"top", "cpu", "mem", "disk", "net", "proto", "proc", "users", "snapshot", "sources", "version",
 	} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("missing %q in:\n%s", want, out)
@@ -389,7 +389,7 @@ func TestRegistry_EntriesIncludeTop(t *testing.T) {
 	for _, e := range registry.Entries() {
 		names[e.Name] = true
 	}
-	for _, want := range []string{"top", "cpu", "proc", "version"} {
+	for _, want := range []string{"top", "cpu", "proc", "users", "version"} {
 		if !names[want] {
 			t.Fatalf("missing registered %s", want)
 		}

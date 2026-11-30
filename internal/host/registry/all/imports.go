@@ -27,5 +27,6 @@ import (
 	_ "github.com/os-artificer/AiT/internal/host/snapshot"
 	_ "github.com/os-artificer/AiT/internal/host/sources"
 	_ "github.com/os-artificer/AiT/internal/host/top"
+	_ "github.com/os-artificer/AiT/internal/host/users"
 	_ "github.com/os-artificer/AiT/internal/host/version"
 )
