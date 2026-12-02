@@ -16,4 +16,5 @@
 ## aihost
 
 - 【Added】`aithost users`：当前会话、成功登录与失败登录（`--kind session|login|failed|all`；`--user` / `--since` / `--limit` / `--json`）。共享库 `internal/pkg/hostlogin`。读 btmp/Security 常需提权；不打印口令。
+- 【Added】`aithost users --clear`：仅 Linux 截断已存在的 classic wtmp/btmp（须显式 `--kind login|failed|all`；`--force`；禁 session；macOS unsupported；不做 wtmpdb）。
 - 【Added】`aithost net --conn` 列出连接。表上有 PROTO、STATE、LOCAL、REMOTE、PID、PROCESS、AGE 和 CREATED。

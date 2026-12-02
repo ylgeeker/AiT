@@ -25,4 +25,10 @@ var (
 	ErrInvalidLimit = errors.New("invalid users limit")
 	// ErrAllSourcesFailed means every requested kind failed and no rows remain.
 	ErrAllSourcesFailed = errors.New("login sources unavailable")
+	// ErrClearUnsupported means Clear is not supported on this OS.
+	ErrClearUnsupported = errors.New("users clear unsupported on this OS")
+	// ErrClearSession means Clear was requested for kind session.
+	ErrClearSession = errors.New("cannot clear session records")
+	// ErrClearTarget means a clear target file is missing or not writable.
+	ErrClearTarget = errors.New("login clear target unavailable")
 )

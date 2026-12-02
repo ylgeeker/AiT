@@ -54,6 +54,7 @@ cmd/host/main.go
 - `Section` 策略：CPU / Mem / Disk / Net / Proto / Proc 的 Human + JSON。
 - `ListConnections` / `ConnQuery` 支撑 `aithost net --conn`（gopsutil 的 tcp / udp / inet；先排序再限制；`--listen` 仅为 TCP LISTEN；`--port` 匹配本地或远端，默认 proto 为 tcp）。Linux 的 AGE / CREATED 优先用 `/proc/<pid>/fd` 的 Ctim；失败时可用 nf_conntrack 的 `delta-time`（CREATED ≈ now−delta）。状态别名（例如 Windows 的 `SYN_RECEIVED`）归一到 Linux 规范名；`DELETE` 与 `CLOSE` 保持区分。不嵌入 `Snapshot` 或 `top`。
 - `hostlogin.List` / `Query` 支撑 `aithost users`：`session` / `login` / `failed`（及 `all` 合并后按时间降序再 `--limit`）。Linux 优先读 utmp/wtmp/btmp（排除 BOOT/runlevel），失败则回退 `who`/`last`/`lastb`；Darwin 用命令；Windows 用 `query user` 与 Security 4624/4625。JSON 信封 `{time,records}`。不进入 `sources` 指标列表，也不进 `top`。
+- `hostlogin.Clear` 支撑 `aithost users --clear`：仅 Linux 对已存在的 classic `/var/log/wtmp`、`/var/log/btmp` 先全部 `OpenFile(O_WRONLY)` 预检再 `Truncate(0)`（无 `O_CREATE`，不做 wtmpdb）。`session` 拒绝；Darwin/Windows 返回 `ErrClearUnsupported`。CLI 须显式 `--kind`；与 list 过滤旗标互斥；TTY 确认或 `--force`。Agent 对含 `--clear` 的 argv 分级为 High。
 - `shared.WatchEvery` / `shared.WatchSeparator` 支撑分段 watch 与 `net --conn --watch`（人类可读样本用 `---`；JSON 无分隔符）。`snapshot` 也绑定了 `--watch` / `--interval`。
 
 ### hostdash
@@ -65,4 +66,4 @@ cmd/host/main.go
 
 ### 验收 ID
 
-见 change-acceptance.mdc：**AH1–AH81**、**HU1–HU12**（`users` / `hostlogin`）。
+见 change-acceptance.mdc：**AH1–AH81**、**HU1–HU20**（`users` / `hostlogin`，含 `--clear`）。

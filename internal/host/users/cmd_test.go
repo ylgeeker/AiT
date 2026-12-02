@@ -32,7 +32,7 @@ func TestCLI_UsersHelp(t *testing.T) {
 		t.Fatal(err)
 	}
 	out := buf.String()
-	for _, want := range []string{"Usage:", "Flags:", "Examples:", "--kind", "--json", "elevation", "users --kind session"} {
+	for _, want := range []string{"Usage:", "Flags:", "Examples:", "--kind", "--json", "--clear", "--force", "wtmp", "users --kind session"} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("missing %q in:\n%s", want, out)
 		}

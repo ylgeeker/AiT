@@ -101,7 +101,14 @@ func classifyAIHost(rest string, args []string) Level {
 	switch sub {
 	case "top":
 		return Interactive
-	case "snapshot", "cpu", "mem", "disk", "net", "proc", "proto", "users", "sources", "version":
+	case "snapshot", "cpu", "mem", "disk", "net", "proc", "proto", "sources", "version":
+		return Read
+	case "users":
+		for _, a := range args[1:] {
+			if a == "--clear" {
+				return High
+			}
+		}
 		return Read
 	default:
 		return Low

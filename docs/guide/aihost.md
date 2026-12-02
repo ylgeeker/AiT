@@ -19,6 +19,7 @@ aithost cpu|mem|disk|net|proto  # 单个类别
 aithost net --conn [filters]    # 连接表（不是接口流量）
 aithost proc [--limit 10] [--sort cpu|mem|net|disk]
 aithost users [--kind all|session|login|failed] [--user NAME] [--since …] [--limit N]
+aithost users --clear --kind login|failed|all [--force]   # Linux only
 aithost sources [--json]
 aithost version
 ```
@@ -48,9 +49,11 @@ PROC 按键按状态分层：
 | `--interval` | `--watch`（cpu / mem / disk / net / proto / proc / snapshot）与 `top` 的刷新间隔（默认 1s） |
 | `--watch` | 持续刷新直到 Ctrl+C（cpu / mem / disk / net / proto / proc / snapshot） |
 | `--limit` | 进程行数（`proc` / `snapshot` 默认 10，最大 500；`top` 默认全部进程，可选上限最大 500）。对 `net --conn` / `users` 限制行数（默认 100，最大 5000） |
-| `--kind` | 仅 `users`：`all`（默认）、`session`、`login`、`failed` |
-| `--user` | 仅 `users`：按用户名过滤 |
-| `--since` / `--until` | 仅 `users` 的 login/failed：时间窗（如 `24h`、`today`、RFC3339） |
+| `--kind` | 仅 `users`：`all`（默认）、`session`、`login`、`failed`；与 `--clear` 同用时必须显式传入 |
+| `--user` | 仅 `users`：按用户名过滤（不可与 `--clear` 同用） |
+| `--since` / `--until` | 仅 `users` 的 login/failed：时间窗（如 `24h`、`today`、RFC3339；不可与 `--clear` 同用） |
+| `--clear` | 仅 `users`：截断 classic Linux `wtmp`/`btmp`（须显式 `--kind login\|failed\|all`；禁 session；macOS 不支持） |
+| `--force` | 仅 `users --clear`：跳过确认；非 TTY 时必填 |
 | `--sort` | `top` / `proc` 的主排序键：`cpu`（默认）、`mem`、`net`、`disk` |
 | `--conn` | 仅 `net`：列出连接，而不是接口流量 |
 | `--proto` | 仅 `net --conn`：`tcp`（默认）、`udp`，或 `all`（inet 套接字，不含 unix）。与 `aithost proto` 无关 |
@@ -74,6 +77,8 @@ aithost cpu --json
 aithost users --kind session
 aithost users --kind failed --limit 20
 aithost users --user root --since 24h --json
+sudo aithost users --clear --kind failed --force
+sudo aithost users --clear --kind login --force
 aithost sources
 aithost top --interval 2s --limit 10   # --limit 可选封顶；省略则采样全部进程
 ```
@@ -81,7 +86,8 @@ aithost top --interval 2s --limit 10   # --limit 可选封顶；省略则采样�
 ## 说明
 
 - `users` 列出当前会话（≈ `who`）、成功登录（≈ `last`，不含 BOOT/runlevel）与失败尝试（≈ `lastb`）。`--kind all` 先按 kind 采集，合并后按时间降序，再截断到 `--limit`。JSON 信封为 `{time,records}`。
-- **权限 / 隐私：** 读 `btmp` / `wtmp` 或 Windows Security 日志常需提权（`sudo aithost users --kind failed`）。失败时 stderr 会提示改用可得 kind 或提权。不打印口令。部分源失败时仍输出可得行，并在 stderr 写 notice。
+- **`users --clear`：** 仅 Linux，截断已存在的 classic `/var/log/wtmp`（login）与 `/var/log/btmp`（failed）；须显式 `--kind`；`all` 会先预检两个文件都可写再截断，避免半成功。不清 session/utmp；不做 wtmpdb / 压缩轮转。macOS 上 `--clear` 返回不支持（列表仍可用）。TTY 默认 `[y/N]` 确认；非 TTY 须 `--force`。
+- **权限 / 隐私：** 读或清空 `btmp` / `wtmp` 常需提权（`sudo aithost users --kind failed` / `sudo aithost users --clear --kind failed --force`）。失败时 stderr 会提示改用可得 kind 或提权。不打印口令。部分 list 源失败时仍输出可得行，并在 stderr 写 notice。
 - 单进程网络速率在部分平台上可能为 `0`。
 - 磁盘 IO、网络与协议速率至少两次采样才有意义（`--watch` / `top`）。
 - 协议计数（TCP / UDP / ARP / ICMP）在部分 OS 上可能不完整。
@@ -97,6 +103,7 @@ aithost top --interval 2s --limit 10   # --limit 可选封顶；省略则采样�
 | PROC PEER | `/proc` TCP | gopsutil | iphlpapi |
 | PROC LOG | `journalctl` `_PID` | `log show` `processID` | `wevtutil` `Execution ProcessID` |
 | Kill | SIGTERM / SIGKILL | SIGTERM / SIGKILL | Terminate / Kill |
-| `users` | utmp/wtmp/btmp 或 `who`/`last`/`lastb` | `who` / `last`（failed 常不可用） | `query user`；Security 4624/4625 |
+| `users` list | utmp/wtmp/btmp 或 `who`/`last`/`lastb` | `who` / `last`（failed 常不可用） | `query user`；Security 4624/4625 |
+| `users --clear` | truncate 已存在 wtmp/btmp | unsupported | unsupported |
 
 实现说明：[../architecture/aihost.md](../architecture/aihost.md)。

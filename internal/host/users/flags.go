@@ -24,4 +24,6 @@ type flags struct {
 	Until string
 	Limit int
 	JSON  bool
+	Clear bool
+	Force bool
 }

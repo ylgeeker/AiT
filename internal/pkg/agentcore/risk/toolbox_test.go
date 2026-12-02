@@ -29,6 +29,8 @@ func TestClassify_ToolboxRead(t *testing.T) {
 		{"host users", Read},
 		{"host users --kind failed", Read},
 		{"aithost users --json", Read},
+		{"host users --clear --kind failed --force", High},
+		{"aithost users --clear --kind login", High},
 		{"host top", Interactive},
 		{"log search error", Read},
 		{"log sources", Read},

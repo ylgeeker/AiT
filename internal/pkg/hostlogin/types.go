@@ -44,3 +44,14 @@ type Result struct {
 	Records []Record
 	Notices []string
 }
+
+// ClearedTarget is one file truncated by Clear.
+type ClearedTarget struct {
+	Kind string
+	Path string
+}
+
+// ClearResult lists files truncated by a successful Clear.
+type ClearResult struct {
+	Cleared []ClearedTarget
+}

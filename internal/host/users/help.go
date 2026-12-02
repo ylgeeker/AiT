@@ -24,12 +24,14 @@ import (
 )
 
 const sectionFlagsUsers = "" +
-	"      --kind string         all|session|login|failed (default all)\n" +
+	"      --kind string         all|session|login|failed (default all; required with --clear)\n" +
 	"      --user string         filter by username\n" +
 	"      --since string        not older than (login/failed; 15m, 2h, today, RFC3339)\n" +
 	"      --until string        not newer than (login/failed)\n" +
 	"      --limit int           max rows after merge/sort (default 100, max 5000)\n" +
-	"      --json                emit JSON {time,records}\n"
+	"      --json                emit JSON {time,records}\n" +
+	"      --clear               truncate classic wtmp/btmp (Linux only; needs --kind)\n" +
+	"      --force               skip --clear confirmation (required when non-TTY)\n"
 
 // WriteHelp prints aithost users --help to w.
 func WriteHelp(w io.Writer) error {
@@ -37,8 +39,10 @@ func WriteHelp(w io.Writer) error {
 	if err := body.WriteIntro(
 		"List current user sessions and login history (who / last / lastb style).",
 		"KIND columns: session (active), login (successful), failed (denied).",
-		"Reading wtmp/btmp or the Windows Security log often needs elevation.",
-		"Passwords are never printed. Partial source failures print notices on stderr.",
+		"Reading wtmp/btmp often needs elevation. Passwords are never printed.",
+		"--clear truncates classic Linux wtmp/btmp only (not macOS; not wtmpdb).",
+		"--clear requires explicit --kind login|failed|all; session cannot be cleared.",
+		"Partial list source failures print notices on stderr.",
 	); err != nil {
 		return err
 	}
@@ -54,6 +58,8 @@ func WriteHelp(w io.Writer) error {
 		toolname.HostCLI("users --kind failed --limit 20"),
 		toolname.HostCLI("users --user root --since 24h"),
 		toolname.HostCLI("users --json"),
+		toolname.HostCLI("users --clear --kind failed --force"),
+		"sudo "+toolname.HostCLI("users --clear --kind login --force"),
 	); err != nil {
 		return err
 	}

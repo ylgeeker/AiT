@@ -36,7 +36,7 @@ func TestGuide_UsersPrivilege(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := string(body)
-	for _, want := range []string{"users", "提权", "口令", "btmp", "--kind"} {
+	for _, want := range []string{"users", "提权", "口令", "btmp", "--kind", "--clear", "wtmpdb", "macOS"} {
 		if !strings.Contains(s, want) {
 			t.Fatalf("guide missing %q", want)
 		}

@@ -39,7 +39,7 @@ func New() *cobra.Command {
 			if pkghelpdoc.HasHelpArg(args) {
 				return WriteHelp(c.OutOrStdout())
 			}
-			return run(c.Context(), c.OutOrStdout(), c.ErrOrStderr(), f)
+			return run(c, c.OutOrStdout(), c.ErrOrStderr(), f)
 		},
 	}
 	cmd.Flags().StringVar(&f.Kind, "kind", "all", "record kind: all|session|login|failed")
@@ -48,6 +48,8 @@ func New() *cobra.Command {
 	cmd.Flags().StringVar(&f.Until, "until", "", "not newer than (login/failed)")
 	cmd.Flags().IntVar(&f.Limit, "limit", 0, "max rows after merge/sort (default 100, max 5000)")
 	cmd.Flags().BoolVar(&f.JSON, "json", false, "emit JSON {time,records}")
+	cmd.Flags().BoolVar(&f.Clear, "clear", false, "truncate login history files (Linux; requires --kind)")
+	cmd.Flags().BoolVar(&f.Force, "force", false, "skip confirmation for --clear (required when non-TTY)")
 	pkghelpdoc.Bind(cmd, WriteHelp)
 	return cmd
 }
