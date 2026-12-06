@@ -22,9 +22,9 @@ import (
 	"time"
 )
 
-// parseWhoLines parses `who` output lines into session records.
+// ParseWhoLines parses `who` output lines into session records.
 // Formats: "user tty date time (host)" or "user tty host date time".
-func parseWhoLines(text, kind string) []Record {
+func ParseWhoLines(text, kind string) []Record {
 	var out []Record
 	sc := bufio.NewScanner(strings.NewReader(text))
 	for sc.Scan() {
@@ -85,8 +85,8 @@ func parseWhoTail(fields []string) (host string, when time.Time, extra string) {
 	return host, time.Time{}, strings.Join(fields, " ")
 }
 
-// parseLastLines parses `last` / `lastb` output (skips BOOT/reboot/runlevel / footer).
-func parseLastLines(text, kind string) []Record {
+// ParseLastLines parses `last` / `lastb` output (skips BOOT/reboot/runlevel / footer).
+func ParseLastLines(text, kind string) []Record {
 	var out []Record
 	sc := bufio.NewScanner(strings.NewReader(text))
 	for sc.Scan() {

@@ -31,6 +31,12 @@ One package per top-level command owns: `Name`, `flags.go`, `parse.go`, `cmd.go`
 
 **Exception:** `internal/ssh/` root is package **`aissh`** (directory `ssh`, binary `aitssh`, plugin `ssh`). Otherwise directory/package = Cobra name (`shell`, `session`, `config/set`). **`internal/ssh/connect/`** is the connect route (not `registry.Register`). No `*cmd` package suffix. Agent loop kernel: **`internal/pkg/agentcore`** + **`internal/pkg/agentui`** + **`internal/pkg/agentops`** + **`internal/pkg/agentwire`**; **`internal/ait/agent`** wires admin CLI + connect; interactive Loop: **`internal/ait/loop`** via **`internal/ait/router`**. Plugin exec: **`internal/pkg/tooldispatch`**. **`internal/ait` must not import `internal/ssh`**, `internal/log`, `internal/host`, or `internal/img` (use `tooldispatch`). CLI `session`: `internal/ssh/session` (alias pkg session as `pkgsession`).
 
+## Platform abstraction (`osport` / `appinit`)
+
+- Client-local OS implementations converge under `internal/pkg/osport` (`os/<goos>/Backends()`, leaf priority register, `backends.Set`).
+- `appinit.MustInit` (called only from `cmd/*/main.go` before `Run`) binds facades; nil fields install facade unsupported implementations.
+- Facades (`hostlogin`, `logsrc`, `hoststats`, `keepalive`) must not import `osport/os/*`, `osport/backends`, or `appinit`. See [docs/architecture/osport.md](../../docs/architecture/osport.md).
+
 ## `ait` toolbox entry (`internal/ait/`)
 
 - **`router/`** — top-level argv routing (Loop, `agent` admin, plugin aliases, `shell` REPL).

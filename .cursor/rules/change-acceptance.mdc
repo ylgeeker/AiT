@@ -764,7 +764,7 @@ Loopback mocks for required external services (no real hosts or personal infra).
 | AH57 | 详情 peer 一行一条完整记录；窗口不足时 `… +N more` | `TestFormatProcPeerLines_OnePerRecord`、`TestProcPanel_DetailPeers`、`TestProcPanel_DetailPeers_TruncatesToWindow` |
 | AH58 | NET 入/出双曲线 + 左右独立 Y 轴（色同 ↓/↑） | `TestNetPanel_RxTxCurves`、`TestMemDiskNet_Headlines` |
 | AH59 | 同类数值与曲线同色（DISK 速率、NET errs/drops、协议 ↓↑、CPU/MEM） | `TestSparklinePanel_CPUView`、`TestMemDiskNet_Headlines`、`TestProtoPanel_Details`、`TestProtoPanel_InOutCurves` |
-| AH60 | Windows Event XML 解析 `Execution ProcessID` 与进程映像名 | `TestParseEventXML_ProcessID` |
+| AH60 | **退役（Windows 收缩）**：Windows Event XML / EvtAPI 已移除 | `TestParseEventXML_ProcessID_Retired`（Skip） |
 | AH61 | macOS `netstat -s` 单复数行 + `netstat -an` ESTABLISHED | `TestFillDarwinNetstat`、`TestFillDarwinNetstat_Singular`、`TestCountEstablishedTCP` |
 | AH62 | Linux proto counters 映射 InSegs/OutSegs 等 | `TestApplyLinuxProtoStat` |
 | AH63 | 默认磁盘挂载：Unix `/`、Windows `C:\` | `TestDefaultMount_Platform`、`TestSample_DiskMountMatchesPlatform` |
@@ -869,9 +869,28 @@ Loopback mocks for required external services (no real hosts or personal infra).
 | AP14 | InstallDirs 解析后去重 | `TestUniqueInstallDirs_DedupesResolved` |
 | AP15 | PATH fill / manifest-cmd 校验 name·binary 身份 | `TestDiscover_PATHFill_RejectsNameMismatch`、`TestDiscover_ManifestFallback_RejectsBinaryMismatch` |
 
+### PL* 明细（全仓 PAL / osport / appinit）
+
+| ID | 验收行为 | 自动化测试 |
+|----|----------|------------|
+| PL1 | 当前 GOOS 的选择文件生效；Set 字段与能力矩阵一致 | `TestAppinit_SelectedSetMatchesMatrix` |
+| PL2 | 门面不 import `osport/os/*`、`osport/backends`、appinit | `TestFacades_ImportBoundaries` |
+| PL3 | `MustInit` Once；7 个 main 调用 | `TestAppinit_MustInitIdempotent`、`TestAppinit_MainsCallMustInit` |
+| PL4–PL6 | UseBackend 注入 / unbound / nil→领域哨兵 | `TestUseBackend_NilIsUnsupported`、`TestList_UnboundBackend` |
+| PL7 | 已迁门面无否定式 OS tag 实装（Login OS 文件已删） | hostlogin 无 `list_linux.go` 等 |
+| PL8 | 远端 guest 包不在 osport | `TestOsport_NoRemoteGuestPackages` |
+| PL9 | `ErrListUnsupported` 短路 + CLI 专用 Try | `TestListWith_ErrListUnsupportedShortCircuits`、`TestCLI_UsersListUnsupportedHint` |
+| PL10 | osport 根不 import 产品包；keepalive 不 import appinit | `TestOsport_ImportBoundaries`、`TestKeepalive_RunNoAppinitImport` |
+| PL11 | Windows 矩阵与文档一致；AH60/KP5 Windows 退役已标注 | 文档 + Skip 测例 |
+| PL12 | Linux/Darwin 既有 HU/AH/LG/KP/P/K/AG 全绿 | `make test` |
+| PL13 | osport 与 appinit 内无否定式 GOOS build tag | `TestOsport_NoNegativeGOOSTags` |
+| PL14 | 叶子按优先级选择 | `TestLeaf_PriorityWins` |
+| PL15 | Unix 共享目录存在 | `TestOsportUnix_NoDuplicateInOSDirs` |
+
 ## 验收勾选（PR / Agent 交付）
 
 - [ ] `make fmt && make vet && make test && make build && make test-cross`
+- [ ] PL1–PL15：osport / appinit / 能力矩阵（见 **PL\***；AH60 / KP5 Windows 部分已退役）
 - [ ] KP1–KP8：`aitkeep` ping、资源动作、重启预算、单实例、硬帽、CLI、官方插件 `keep`（见 **KP\***）
 - [ ] VD1–VD37：`aitvid` 插件 manifest / deps / discover / search 管道 / CLI（见 **VD\***；含 **VD8a–c**、**VD18–VD37**）
 - [ ] MS1–MS23：in-repo testenv-mock SSH+HTTP 成功与错误路径 + CI 全量 mock e2e（见 **MS\*** 明细；`docs/architecture/testenv-mock.md`）
@@ -1226,7 +1245,7 @@ aitssh hostA                    # 无 --save
 | KP2 | CPU/字节率在采样周期内按比例暂停，暂停不计入 sustain；内存软限制不暂停；设备 `%util` 在本进程无 IO 时不杀 | `TestThrottlePause_FitsSample`、`TestDecide_ThrottleThenKill`、`TestDecide_MemoryDoesNotThrottle`、`TestDecide_IOUtilIgnoresIdleProcess` |
 | KP3 | 非 0 退出会重启，0 不重启；预算与稳定重置；磁盘仍超限不重启；遍历触顶视为超限；退避睡眠可取消 | `TestWatch_AbnormalRestartsCleanExitDoesNot`、`TestWatch_BudgetAndStableReset`、`TestWatch_DiskStillOverDoesNotRestart`、`TestWatch_DiskPercentStillOverDoesNotRestart`、`TestDirUsage_BudgetIsOver`、`TestWatch_SleepHonorsCancel` |
 | KP4 | 同一 AppRoot 第二次 `serve` 返回 `ErrAlreadyRunning`；管道名随 AppRoot 变化 | `TestAcquire_SecondFails`、`TestPipeName_DependsOnRoot` |
-| KP5 | `cpu.max` 允许大于 1 核；`memory.max` / `io.max` 写入；Windows `cpuRateFromCores` 在超过整机 100% 时拒绝 | `TestWriteCPUMax_AboveOneCore`、`TestWriteCPUMax_FakeSysfs`、`TestWriteIOMax_AndMemoryMax`、`TestCPURateFromCores_AboveMachine` |
+| KP5 | `cpu.max` 允许大于 1 核；`memory.max` / `io.max` 写入；**Windows Job Object 部分退役**（`TestCPURateFromCores_AboveMachine` Skip） | `TestWriteCPUMax_AboveOneCore`、`TestWriteCPUMax_FakeSysfs`、`TestWriteIOMax_AndMemoryMax` |
 | KP6 | 无参 help；`serve` 取消后退出；未运行 `status` 为 `ErrDaemonDown`；运行中的 status 含采样；监听失败返回错误 | `TestCLI_NoArgsHelp`、`TestServe_CancelReturns`、`TestCLI_StatusDaemonDown`、`TestFormatStatusLine_Samples`、`TestServe_StatusSample`、`TestServe_BadListen` |
 | KP7 | manifest 含 `"binary": "aitkeep"`；官方插件名含 `keep`；release stub 含 `aitkeep` 且可安装 | `TestCLI_Manifest`、`TestDiscover_OnceCached`、`TestPlanInstall_AllOfficial`、`TestWriteBundleTree_IncludesKeep`、`TestExecute_InstallKeep` |
 | KP8 | `add`/`remove` 读写 yaml；非法名字 `ErrBadName`；调和不重启未变更 unit；过期代际不能把新 unit 写成 stopped | `TestCLI_AddRemove`、`TestUpsert_RoundTrip`、`TestReconcile_LeavesUnchanged`、`TestReconcile_StaleGenerationKeepsRunning` |

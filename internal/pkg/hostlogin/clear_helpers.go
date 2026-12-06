@@ -47,7 +47,8 @@ func truncateExisting(targets []ClearedTarget) error {
 	return nil
 }
 
-func clearTargetsForKind(kind, wtmpPath, btmpPath string) ([]ClearedTarget, error) {
+// ClearTargetsForKind maps kind to the given wtmp/btmp paths (OS backends and tests).
+func ClearTargetsForKind(kind, wtmpPath, btmpPath string) ([]ClearedTarget, error) {
 	switch kind {
 	case KindLogin:
 		return []ClearedTarget{{Kind: KindLogin, Path: wtmpPath}}, nil

@@ -18,16 +18,23 @@ package hostlogin
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 )
 
 // List returns login records for q on the current OS.
 // Partial source failures append Notices and still return available rows.
-// Returns ErrInvalidKind / ErrInvalidLimit from NormalizeQuery, or
-// ErrAllSourcesFailed when every requested kind failed and no rows remain.
+// Returns ErrInvalidKind / ErrInvalidLimit from NormalizeQuery,
+// ErrListUnsupported when list is unsupported on this OS,
+// ErrBackendNotBound when appinit.MustInit has not run,
+// or ErrAllSourcesFailed when every requested kind failed and no rows remain.
 func List(ctx context.Context, q Query) (Result, error) {
-	return ListWith(ctx, q, platformCollect, time.Now())
+	list, err := activeLoginList()
+	if err != nil {
+		return Result{}, err
+	}
+	return ListWith(ctx, q, list.Collect, time.Now())
 }
 
 // CollectFunc gathers records for one kind (session|login|failed).
@@ -52,6 +59,9 @@ func ListWith(ctx context.Context, q Query, collect CollectFunc, now time.Time) 
 	for _, kind := range wanted {
 		recs, cerr := collect(ctx, kind)
 		if cerr != nil {
+			if errors.Is(cerr, ErrListUnsupported) {
+				return Result{}, cerr
+			}
 			fails++
 			notices = append(notices, fmt.Sprintf("%s: %v", kind, cerr))
 			continue

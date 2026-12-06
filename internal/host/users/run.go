@@ -55,6 +55,12 @@ func runList(ctx context.Context, stdout, stderr io.Writer, f flags) error {
 
 	res, err := hostlogin.List(ctx, q)
 	if err != nil {
+		if errors.Is(err, hostlogin.ErrListUnsupported) {
+			return errhint.WithTry(err,
+				"Listing users is not supported on this OS.",
+				toolname.HostCLI("users --help"),
+			)
+		}
 		if errors.Is(err, hostlogin.ErrAllSourcesFailed) {
 			return errhint.WithTry(err,
 				"Could not read login sources (permission or missing logs).",

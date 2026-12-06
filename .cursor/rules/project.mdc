@@ -14,13 +14,13 @@ Go CLI **toolbox** (**AiT**; binaries: **ait**, **aitssh**, **aitimg**, **aitlog
 
 ## Layout
 
-- `cmd/ait`: minimal `main` only (delegates to `ait.Run`)
-- `cmd/ssh`: minimal `main` only (delegates to `aissh.Run`; binary `aitssh`)
-- `cmd/img`: minimal `main` only (delegates to `aiimg.Run`; binary `aitimg`)
-- `cmd/log`: minimal `main` only (delegates to `ailog.Run`; binary `aitlog`)
-- `cmd/host`: minimal `main` only (delegates to `aihost.Run`; binary `aithost`)
-- `cmd/keep`: minimal `main` only (delegates to `keepalive.Run`; binary `aitkeep`)
-- `cmd/vid`: minimal `main` only (delegates to `aivid.Run`; binary `aitvid`)
+- `cmd/ait`: minimal `main` only (`appinit.MustInit` then `ait.Run`)
+- `cmd/ssh`: minimal `main` only (`appinit.MustInit` then `aissh.Run`; binary `aitssh`)
+- `cmd/img`: minimal `main` only (`appinit.MustInit` then `aiimg.Run`; binary `aitimg`)
+- `cmd/log`: minimal `main` only (`appinit.MustInit` then `ailog.Run`; binary `aitlog`)
+- `cmd/host`: minimal `main` only (`appinit.MustInit` then `aihost.Run`; binary `aithost`)
+- `cmd/keep`: minimal `main` only (`appinit.MustInit` then `keepalive.Run`; binary `aitkeep`)
+- `cmd/vid`: minimal `main` only (`appinit.MustInit` then `aivid.Run`; binary `aitvid`)
 - `internal/ait`: toolbox REPL (Go package `ait`); plugin discovery via `internal/pkg/aitplugin`; interactive Agent Loop via `internal/ait/agent`
 - `internal/vid`: video search CLI (Go package `aivid`)
 - `internal/ssh`: application entry (Go package `aissh`; **no AI subtree**)

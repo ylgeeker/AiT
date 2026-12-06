@@ -24,7 +24,7 @@ import (
 
 func TestParseWhoLines(t *testing.T) {
 	text := "root     pts/1        2026-11-25 22:49 (59.37.124.110)\n"
-	got := parseWhoLines(text, KindSession)
+	got := ParseWhoLines(text, KindSession)
 	if len(got) != 1 {
 		t.Fatalf("len=%d", len(got))
 	}
@@ -43,7 +43,7 @@ func TestParseLastLines_SkipsBoot(t *testing.T) {
 		"runlevel (to lvl 5)   6.8.0-107-generi Sat Nov 28 11:00 - 12:00  (01:00)",
 		"wtmp begins Tue May 26 22:21:46 2026",
 	}, "\n")
-	got := parseLastLines(text, KindLogin)
+	got := ParseLastLines(text, KindLogin)
 	if len(got) != 1 {
 		t.Fatalf("len=%d got=%+v", len(got), got)
 	}

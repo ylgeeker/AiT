@@ -24,10 +24,15 @@ import (
 
 // Clear truncates classic login history files for kind (login|failed|all).
 // On Linux, opens every target O_WRONLY (no create) before any Truncate(0).
-// Returns ErrClearSession for session, ErrClearUnsupported off Linux,
+// Returns ErrClearSession for session, ErrClearUnsupported when clear is unsupported,
+// ErrBackendNotBound when appinit.MustInit has not run,
 // ErrClearTarget when a path is missing or not writable, or ErrInvalidKind.
 func Clear(ctx context.Context, kind string) (ClearResult, error) {
-	return ClearWith(ctx, kind, platformClearTargets)
+	clear, err := activeLoginClear()
+	if err != nil {
+		return ClearResult{}, err
+	}
+	return ClearWith(ctx, kind, clear.ClearTargets)
 }
 
 // ClearTargets returns the files Clear would truncate for kind without writing.
@@ -38,7 +43,11 @@ func ClearTargets(kind string) ([]ClearedTarget, error) {
 	case KindSession:
 		return nil, fmt.Errorf("%w", ErrClearSession)
 	case KindLogin, KindFailed, KindAll:
-		return platformClearTargets(kind)
+		clear, err := activeLoginClear()
+		if err != nil {
+			return nil, err
+		}
+		return clear.ClearTargets(kind)
 	case "":
 		return nil, fmt.Errorf("%w: empty kind", ErrInvalidKind)
 	default:
@@ -53,7 +62,7 @@ func ResolveClearTargets(kind, wtmpPath, btmpPath string) ([]ClearedTarget, erro
 	case KindSession:
 		return nil, fmt.Errorf("%w", ErrClearSession)
 	case KindLogin, KindFailed, KindAll:
-		return clearTargetsForKind(kind, wtmpPath, btmpPath)
+		return ClearTargetsForKind(kind, wtmpPath, btmpPath)
 	case "":
 		return nil, fmt.Errorf("%w: empty kind", ErrInvalidKind)
 	default:

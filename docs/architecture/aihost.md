@@ -46,14 +46,14 @@ cmd/host/main.go
 - 默认进程排序：CPU% → Mem% → NetRate → DiskIORate；`--sort` 设置主键。
 - `proc` / `snapshot` 的默认 `--limit` 为 10（上限 500）；`top` 默认 `ProcessQuery.All`（全部进程排序），使 `/` 搜索覆盖全表；可选 `--limit` 限制采样（最大 500）。列表模式仍只渲染窗口能容纳的行；搜索 / 详情传 `KeepPIDs`，使冻结行与详情焦点在 live top-N 排序之外仍刷新。
 - PROC 表列：PID、NAME、CPU%、MEM%、DISK/s、PEER（监听为 `:port×N`，否则为远端 `host:port`）、LOG（最新匹配的系统日志行）。
-- 进程日志来自 `internal/pkg/logsrc`（与 `ailog` 相同后端）；先按 PID 匹配，再按精确进程名；采集在后台刷新，以免拖慢 `Sample`。PID 分别来自 journalctl `_PID`（Linux）、`log show` 的 `processID`（macOS）、wevtutil 的 `Execution ProcessID`（Windows）。
-- 协议采样因操作系统而异：Linux `/proc`；macOS `netstat -s`（加上 `netstat -an` 取当前 TCP ESTABLISHED）与 `arp -an`；Windows `iphlpapi`（`GetTcpStatisticsEx` / `GetUdpStatisticsEx` IPv4+IPv6、`GetIcmpStatistics`、`GetIpNetTable`）。ARP lookup 速率仅 Linux 有。
+- 进程日志来自 `internal/pkg/logsrc`（与 `ailog` 相同后端）；先按 PID 匹配，再按精确进程名；采集在后台刷新，以免拖慢 `Sample`。PID 分别来自 journalctl `_PID`（Linux）、`log show` 的 `processID`（macOS）。Windows EvtAPI / wevtutil LOG 已退役。
+- 协议采样（HostMetrics Backend，实装在 `osport/os/{linux,darwin}`）：Linux `/proc`；macOS `netstat -s`（加上 `netstat -an` 取当前 TCP ESTABLISHED）与 `arp -an`。Windows HostMetrics 缺席 → `ErrHostMetricsUnsupported`（`aithost proto` Try）。ARP lookup 速率仅 Linux 有。连接 AGE 经可选 `ConnAgeEnricher`（仅 Linux 实现；Darwin 不实现、无 no-op stub）。
 - `ProcStat` 含 `PPID`、截断后的 `Cmdline`、`LogLine`、用于匹配 / 详情的 `Logs`。
 - 模糊匹配：`MatchProc` / `FilterProcs`；树：`ProcAncestors` / `ProcChildren`。
 - `KillProc(pid, force)` 发送 SIGTERM 或 SIGKILL（Windows：Terminate / Kill）。
 - `Section` 策略：CPU / Mem / Disk / Net / Proto / Proc 的 Human + JSON。
-- `ListConnections` / `ConnQuery` 支撑 `aithost net --conn`（gopsutil 的 tcp / udp / inet；先排序再限制；`--listen` 仅为 TCP LISTEN；`--port` 匹配本地或远端，默认 proto 为 tcp）。Linux 的 AGE / CREATED 优先用 `/proc/<pid>/fd` 的 Ctim；失败时可用 nf_conntrack 的 `delta-time`（CREATED ≈ now−delta）。状态别名（例如 Windows 的 `SYN_RECEIVED`）归一到 Linux 规范名；`DELETE` 与 `CLOSE` 保持区分。不嵌入 `Snapshot` 或 `top`。
-- `hostlogin.List` / `Query` 支撑 `aithost users`：`session` / `login` / `failed`（及 `all` 合并后按时间降序再 `--limit`）。Linux 优先读 utmp/wtmp/btmp（排除 BOOT/runlevel），失败则回退 `who`/`last`/`lastb`；Darwin 用命令；Windows 用 `query user` 与 Security 4624/4625。JSON 信封 `{time,records}`。不进入 `sources` 指标列表，也不进 `top`。
+- `ListConnections` / `ConnQuery` 支撑 `aithost net --conn`（gopsutil 的 tcp / udp / inet；先排序再限制；`--listen` 仅为 TCP LISTEN；`--port` 匹配本地或远端，默认 proto 为 tcp）。Linux 的 AGE / CREATED 优先用 `/proc/<pid>/fd` 的 Ctim；失败时可用 nf_conntrack 的 `delta-time`（CREATED ≈ now−delta）。非 Linux AGE 为空（AH76）。状态别名归一到 Linux 规范名；`DELETE` 与 `CLOSE` 保持区分。不嵌入 `Snapshot` 或 `top`。
+- `hostlogin.List` / `Query` 支撑 `aithost users`：`session` / `login` / `failed`（及 `all` 合并后按时间降序再 `--limit`）。Login 实装在 `osport`；Windows LoginList 缺席 → `ErrListUnsupported`。JSON 信封 `{time,records}`。不进入 `sources` 指标列表，也不进 `top`。
 - `hostlogin.Clear` 支撑 `aithost users --clear`：仅 Linux 对已存在的 classic `/var/log/wtmp`、`/var/log/btmp` 先全部 `OpenFile(O_WRONLY)` 预检再 `Truncate(0)`（无 `O_CREATE`，不做 wtmpdb）。`session` 拒绝；Darwin/Windows 返回 `ErrClearUnsupported`。CLI 须显式 `--kind`；与 list 过滤旗标互斥；TTY 确认或 `--force`。Agent 对含 `--clear` 的 argv 分级为 High。
 - `shared.WatchEvery` / `shared.WatchSeparator` 支撑分段 watch 与 `net --conn --watch`（人类可读样本用 `---`；JSON 无分隔符）。`snapshot` 也绑定了 `--watch` / `--interval`。
 

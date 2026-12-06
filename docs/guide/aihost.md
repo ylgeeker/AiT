@@ -96,14 +96,12 @@ aithost top --interval 2s --limit 10   # --limit 可选封顶；省略则采样�
 
 | 区域 | Linux | macOS | Windows |
 |------|-------|-------|---------|
-| CPU / mem / disk / net | gopsutil | gopsutil | gopsutil（磁盘挂载 `C:\`） |
-| TCP / UDP / ICMP | `/proc` 协议计数 | `netstat -s`（单复数行）；TCP `estab` 来自 `netstat -an` | `iphlpapi` IPv4+IPv6 |
-| ARP | `/proc/net/arp`（有数据时含 lookup 速率） | `arp -an`（仅表） | `GetIpNetTable`（仅 IPv4 表） |
-| `net --conn` | gopsutil + fd AGE | gopsutil；AGE `-` | gopsutil；AGE `-` |
-| PROC PEER | `/proc` TCP | gopsutil | iphlpapi |
-| PROC LOG | `journalctl` `_PID` | `log show` `processID` | `wevtutil` `Execution ProcessID` |
+| CPU / mem / disk / net | gopsutil | gopsutil | gopsutil（磁盘挂载 `C:\`；HostMetrics 缺席） |
+| TCP / UDP / ICMP / ARP（`proto`） | `/proc`（osport HostMetrics） | `netstat` / `arp`（osport） | unsupported（`ErrHostMetricsUnsupported`） |
+| `net --conn` | gopsutil + fd/conntrack AGE | gopsutil；AGE `-` | gopsutil；AGE `-` |
+| PROC PEER / LOG | `/proc` + journalctl | gopsutil + `log show` | 有限；无 Windows EvtAPI LOG |
 | Kill | SIGTERM / SIGKILL | SIGTERM / SIGKILL | Terminate / Kill |
-| `users` list | utmp/wtmp/btmp 或 `who`/`last`/`lastb` | `who` / `last`（failed 常不可用） | `query user`；Security 4624/4625 |
+| `users` list | utmp/wtmp/btmp 或 `who`/`last`/`lastb` | `who` / `last`（failed 常不可用） | unsupported（`ErrListUnsupported`） |
 | `users --clear` | truncate 已存在 wtmp/btmp | unsupported | unsupported |
 
 实现说明：[../architecture/aihost.md](../architecture/aihost.md)。

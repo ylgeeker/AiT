@@ -24,7 +24,8 @@ import (
 	"strings"
 )
 
-func runCommand(ctx context.Context, name string, args ...string) (string, error) {
+// RunCommand runs name with args and returns combined stdout text.
+func RunCommand(ctx context.Context, name string, args ...string) (string, error) {
 	path, err := exec.LookPath(name)
 	if err != nil {
 		return "", fmt.Errorf("%s not found", name)

@@ -45,6 +45,7 @@ Go 命令行工具箱，模块路径 `github.com/os-artificer/AiT`。
 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | 贡献流程 |
 | [change-acceptance.mdc](../../.cursor/rules/change-acceptance.mdc) | 合并门禁与回归 |
 | [testenv-mock.md](testenv-mock.md) | 回环 SSH + HTTP mock |
+| [osport.md](osport.md) | 平台抽象层（PAL / osport / appinit） |
 
 ---
 

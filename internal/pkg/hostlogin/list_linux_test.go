@@ -16,15 +16,23 @@
  * limitations under the License.
 **/
 
-package hostlogin
+package hostlogin_test
 
 import (
 	"context"
 	"testing"
+
+	"github.com/os-artificer/AiT/internal/pkg/appinit"
+	"github.com/os-artificer/AiT/internal/pkg/hostlogin"
 )
 
+func TestMain(m *testing.M) {
+	appinit.MustInit()
+	m.Run()
+}
+
 func TestList_SessionKindOK(t *testing.T) {
-	res, err := List(context.Background(), Query{Kind: KindSession, Limit: 10})
+	res, err := hostlogin.List(context.Background(), hostlogin.Query{Kind: hostlogin.KindSession, Limit: 10})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -33,7 +41,7 @@ func TestList_SessionKindOK(t *testing.T) {
 }
 
 func TestList_LoginExcludesBoot(t *testing.T) {
-	res, err := List(context.Background(), Query{Kind: KindLogin, Limit: 50})
+	res, err := hostlogin.List(context.Background(), hostlogin.Query{Kind: hostlogin.KindLogin, Limit: 50})
 	if err != nil {
 		t.Fatal(err)
 	}

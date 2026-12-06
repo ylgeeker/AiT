@@ -25,10 +25,14 @@ var (
 	ErrInvalidLimit = errors.New("invalid users limit")
 	// ErrAllSourcesFailed means every requested kind failed and no rows remain.
 	ErrAllSourcesFailed = errors.New("login sources unavailable")
+	// ErrListUnsupported means List is not supported on this OS.
+	ErrListUnsupported = errors.New("users list unsupported on this OS")
 	// ErrClearUnsupported means Clear is not supported on this OS.
 	ErrClearUnsupported = errors.New("users clear unsupported on this OS")
 	// ErrClearSession means Clear was requested for kind session.
 	ErrClearSession = errors.New("cannot clear session records")
 	// ErrClearTarget means a clear target file is missing or not writable.
 	ErrClearTarget = errors.New("login clear target unavailable")
+	// ErrBackendNotBound means appinit.MustInit has not installed a login backend.
+	ErrBackendNotBound = errors.New("login backend not bound")
 )

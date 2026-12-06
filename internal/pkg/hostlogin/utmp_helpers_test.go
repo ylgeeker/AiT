@@ -46,7 +46,7 @@ func TestParseUtmpFile_SkipsBootKeepsUser(t *testing.T) {
 	if err := os.WriteFile(path, buf, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	got, err := parseUtmpFile(path, KindLogin, false)
+	got, err := ParseUtmpFile(path, KindLogin, false)
 	if err != nil {
 		t.Fatal(err)
 	}

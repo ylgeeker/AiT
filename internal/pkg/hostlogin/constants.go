@@ -31,9 +31,12 @@ const (
 	// MaxLimit caps --limit.
 	MaxLimit = 5000
 
-	linuxUtmpPath = "/var/run/utmp"
-	linuxWtmpPath = "/var/log/wtmp"
-	linuxBtmpPath = "/var/log/btmp"
+	// LinuxUtmpPath is the classic utmp path on Linux.
+	LinuxUtmpPath = "/var/run/utmp"
+	// LinuxWtmpPath is the classic wtmp path on Linux.
+	LinuxWtmpPath = "/var/log/wtmp"
+	// LinuxBtmpPath is the classic btmp path on Linux.
+	LinuxBtmpPath = "/var/log/btmp"
 
 	// Linux glibc utmp record size on amd64/arm64.
 	utmpRecordSize = 384

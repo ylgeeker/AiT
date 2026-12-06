@@ -24,9 +24,9 @@ import (
 	"time"
 )
 
-// parseUtmpFile reads a glibc-style utmp/wtmp/btmp file (384-byte records).
+// ParseUtmpFile reads a glibc-style utmp/wtmp/btmp file (384-byte records).
 // kind tags each record; includeSystem keeps BOOT/runlevel (normally false for login).
-func parseUtmpFile(path, kind string, includeSystem bool) ([]Record, error) {
+func ParseUtmpFile(path, kind string, includeSystem bool) ([]Record, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err

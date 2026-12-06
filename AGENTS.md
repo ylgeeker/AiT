@@ -66,7 +66,9 @@ make test-e2e-mock   # GitHub CI 全量 e2e，对 testenv-mock（`AIT_TEST_USE_M
 | `internal/img/` | `aiimg` CLI（包 **`aiimg`**：`Run`、`Execute`、help、version ldflags） |
 | `internal/log/` | `ailog` CLI（包 **`ailog`**：`Run`、`Execute`、view/search/sources/version） |
 | `internal/host/` | `aihost` CLI（包 **`aihost`**：`Run`、`Execute`、top/cpu/mem/disk/net/proto/proc/users/snapshot） |
-| `internal/pkg/hostlogin/` | `aithost users`：session/login/failed 登录记录 |
+| `internal/pkg/hostlogin/` | `aithost users`：session/login/failed 登录记录（OS 实装经 `osport` Backend） |
+| `internal/pkg/osport/` | 平台抽象层（叶子 Paths/Terminal/Deps + `backends.Set`） |
+| `internal/pkg/appinit/` | `MustInit`：`cmd/*/main` 在 `Run` 前绑定 OS backends |
 | `internal/pkg/logsrc/` | 系统日志源、过滤器、原生/内置后端、链式解析 |
 | `internal/pkg/hoststats/` | 主机 CPU/mem/disk/net/进程采样与 Section 格式化 |
 | `internal/pkg/hostdash/` | aihost 仪表盘 Panel 原语（sparkline） |

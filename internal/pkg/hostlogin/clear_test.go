@@ -35,7 +35,7 @@ func TestClearWith_LoginFailed(t *testing.T) {
 		t.Fatal(err)
 	}
 	targets := func(kind string) ([]ClearedTarget, error) {
-		return clearTargetsForKind(kind, wtmp, btmp)
+		return ClearTargetsForKind(kind, wtmp, btmp)
 	}
 
 	res, err := ClearWith(context.Background(), KindFailed, targets)
@@ -70,7 +70,7 @@ func TestClearWith_AllPreflightNoPartial(t *testing.T) {
 		t.Fatal(err)
 	}
 	targets := func(kind string) ([]ClearedTarget, error) {
-		return clearTargetsForKind(kind, wtmp, btmp)
+		return ClearTargetsForKind(kind, wtmp, btmp)
 	}
 	_, err := ClearWith(context.Background(), KindAll, targets)
 	if !errors.Is(err, ErrClearTarget) {
@@ -92,7 +92,7 @@ func TestClearWith_AllOK(t *testing.T) {
 	_ = os.WriteFile(wtmp, []byte("a"), 0o600)
 	_ = os.WriteFile(btmp, []byte("b"), 0o600)
 	targets := func(kind string) ([]ClearedTarget, error) {
-		return clearTargetsForKind(kind, wtmp, btmp)
+		return ClearTargetsForKind(kind, wtmp, btmp)
 	}
 	res, err := ClearWith(context.Background(), KindAll, targets)
 	if err != nil {

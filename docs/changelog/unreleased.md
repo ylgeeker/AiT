@@ -1,5 +1,13 @@
 # 未发布
 
+## platform
+
+- 【Added】全仓 PAL：`internal/pkg/osport` + `appinit.MustInit`（7 个 `cmd/*/main`）。领域 Backend（LoginList/LoginClear/Logs/HostMetrics/Supervisor/Limiter）与 Paths/Terminal/Deps 叶子；Linux/macOS 一等，Windows 按矩阵收缩。见 [docs/architecture/osport.md](../architecture/osport.md)。
+- 【Changed】四门面 PAL 收尾：OS 实装仅在 `osport/os/*`（含 logsrc chains/kmsg、hoststats proto/conn_age、keepalive Supervisor→`os/unix` / Limiter→`os/linux`）；门面生产文件零 OS tag（PL7）；缺席 → `ErrLogsUnsupported` / `ErrHostMetricsUnsupported` 等 + CLI Try；删除 Darwin 空 stub。
+- 【Removed】Windows EvtAPI / wevtutil 链（AH60 退役）；keepalive Windows Job Object / named pipe（KP5 Windows 部分退役）。
+- 【Changed】`aithost users` 在不支持的 OS 上对 list 返回专用 Try（`ErrListUnsupported` 短路，不升为 `ErrAllSourcesFailed`）。
+- 【Note】链接面：`appinit` 引入当前 OS 全部领域后端；阶段 0→5 体积基线（linux amd64 `make build`）：`ait` ≈39.5MiB、`aitssh` ≈19.1MiB、`aithost` ≈10.1MiB。
+
 ## ait
 
 - 【Changed】裸 `ait`（以及剥离 `--ai-experimental` 后无剩余 argv）打开工具箱 shell（`ait>`），与 `ait shell` 相同。Agent Loop 仅经 `ait agent` 进入。顶层自由文本（例如 `ait list files`）以及不带 `agent` 的前导 `--plain` 返回未知命令提示，并带 `Try: ait agent`。

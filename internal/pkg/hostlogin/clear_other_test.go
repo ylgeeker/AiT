@@ -16,17 +16,23 @@
  * limitations under the License.
 **/
 
-package hostlogin
+package hostlogin_test
 
 import (
 	"context"
 	"errors"
 	"testing"
+
+	"github.com/os-artificer/AiT/internal/pkg/appinit"
+	"github.com/os-artificer/AiT/internal/pkg/hostlogin"
 )
 
 func TestClear_UnsupportedOffLinux(t *testing.T) {
-	_, err := Clear(context.Background(), KindFailed)
-	if !errors.Is(err, ErrClearUnsupported) {
+	hostlogin.UseLoginClear(nil)
+	t.Cleanup(appinit.BindForTest)
+
+	_, err := hostlogin.Clear(context.Background(), hostlogin.KindFailed)
+	if !errors.Is(err, hostlogin.ErrClearUnsupported) {
 		t.Fatalf("err=%v", err)
 	}
 }
