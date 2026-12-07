@@ -91,7 +91,7 @@ type ExperimentalConfig struct {
 	Enabled bool `yaml:"enabled"`
 }
 
-// VisionConfig selects a vision-capable model for aitvid / multimodal analysis.
+// VisionConfig selects a vision-capable model for multimodal analysis.
 type VisionConfig struct {
 	Model string `yaml:"model,omitempty"`
 }

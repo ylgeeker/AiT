@@ -2,7 +2,7 @@
 
 ## platform
 
-- 【Added】全仓 PAL：`internal/pkg/osport` + `appinit.MustInit`（7 个 `cmd/*/main`）。领域 Backend（LoginList/LoginClear/Logs/HostMetrics/Supervisor/Limiter）与 Paths/Terminal/Deps 叶子；Linux/macOS 一等，Windows 按矩阵收缩。见 [docs/architecture/osport.md](../architecture/osport.md)。
+- 【Added】全仓 PAL：`internal/pkg/osport` + `appinit.MustInit`（6 个 `cmd/*/main`）。领域 Backend（LoginList/LoginClear/Logs/HostMetrics/Supervisor/Limiter）与 Paths/Terminal/Deps 叶子；Linux/macOS 一等，Windows 按矩阵收缩。见 [docs/architecture/osport.md](../architecture/osport.md)。
 - 【Changed】四门面 PAL 收尾：OS 实装仅在 `osport/os/*`（含 logsrc chains/kmsg、hoststats proto/conn_age、keepalive Supervisor→`os/unix` / Limiter→`os/linux`）；门面生产文件零 OS tag（PL7）；缺席 → `ErrLogsUnsupported` / `ErrHostMetricsUnsupported` 等 + CLI Try；删除 Darwin 空 stub。
 - 【Removed】Windows EvtAPI / wevtutil 链（AH60 退役）；keepalive Windows Job Object / named pipe（KP5 Windows 部分退役）。
 - 【Changed】`aithost users` 在不支持的 OS 上对 list 返回专用 Try（`ErrListUnsupported` 短路，不升为 `ErrAllSourcesFailed`）。
@@ -14,8 +14,7 @@
 
 ## aitvid
 
-- 【Added】官方插件 `aitvid`（`vid`）：目录/文件视频 OCR 检索、可选 VLM、`deps --install`、命中关键帧落盘（JPEG + 侧车 + 烧录）。
-- 【Changed】`search`/`frames` 目录发现默认不限视频数量（`--max-videos` 默认 0）；仅显式 `N>0` 时超限报错。大目录请酌情加大 `--timeout`。
+- 【Removed】移除官方插件 `aitvid`（`vid`）及 `internal/vid`、`internal/pkg/vidsearch`。
 
 ## aitkeep
 
