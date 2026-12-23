@@ -111,9 +111,6 @@ func NewClient(cfg *config.Config, opts ...ClientOption) (*Client, error) {
 	if err := newClientProviderOverrideErr(cfg, o.providerOverride, slots); err != nil {
 		return nil, err
 	}
-	if err := newClientDefaultCloudKeyErr(cfg, o.providerOverride, slots); err != nil {
-		return nil, err
-	}
 
 	return &Client{
 		cfg:             cfg,
@@ -324,6 +321,12 @@ func (c *Client) promptMetaForStatus() PromptMeta {
 		return PromptMeta{Provider: localID, Model: c.modelName(localID), Mode: aiModeTieredLabel}
 	}
 	id := c.cfg.DefaultProviderID()
+	if _, ok := c.slots[id]; !ok {
+		order := router.ResolveTryOrder(c.cfg, c.sessionProvider, cloudKeyedSet(c.slots))
+		if len(order) > 0 {
+			id = order[0]
+		}
+	}
 	return PromptMeta{Provider: id, Model: c.modelName(id), Mode: aiModeCloudOnly}
 }
 

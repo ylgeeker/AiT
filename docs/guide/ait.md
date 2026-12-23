@@ -35,7 +35,7 @@ ait shell -h                     # 工具箱 REPL 帮助
 - 无 one-shot `ask` / `agent` 子命令；多轮任务用 Loop。
 - 远程：`ait agent connect <destination>` 或 `ait agent <destination>`。
 
-关闭实验能力：`ait agent config set ai.experimental.enabled false` 或 `AIT_AI_EXPERIMENTAL=0`。云提供商需 API key（`ait agent config set ai.<provider>.api_key`，写入 `config.yaml`）；`ai.tiered.enabled` 时短提示可走本机 Ollama（仍需 Ollama 可达）。
+关闭实验能力：`ait agent config set ai.experimental.enabled false` 或 `AIT_AI_EXPERIMENTAL=0`。云提供商需 API key（`ait agent config set ai.<provider>.api_key`，写入 `config.yaml`）。任一已启用云提供商配置了 API key 即可启动 `ait agent`；`ai.default` 未配置 key 时，请求走其他已配置 key 的云提供商。`ai.tiered.enabled` 时短提示可走本机 Ollama（仍需 Ollama 可达）。
 
 ## 工具箱 shell（`ait` / `ait shell`）
 
