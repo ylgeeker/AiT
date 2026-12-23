@@ -91,12 +91,12 @@ git log -1 --format=%B | scripts/git-hooks/strip-cursor-trailers-lib.sh  # 或�
 
 ## 密钥测试
 
-**不要**编写或运行需要宿主 OS keychain、真实 API key 或交互式机密提示的测试（含 macOS「钥匙串」对话框）。
+**不要**编写或运行需要真实 API key 或交互式机密提示的测试。
 
-1. **需要真实机密 → `t.Skip`。** 会调用真实提供商或读取登录 keychain 的集成 / 烟雾测试必须 `t.Skip`（或 `creds.SkipIfNeedsSecrets`），不得向用户提示。
-2. **Keyring 单测 → 仅 file backend。** 使用 `AIT_KEYRING_BACKEND=file` 以及临时 `AIT_KEYRING_DIR` / `AIT_KEYRING_FILE_PASSWORD`（见 `creds` 测试 / `creds.UseFileBackend`）。`go test` 不得打开默认 macOS 登录 keychain。
-3. **优先 mock。** HTTP 夹具（`mock/testhttp`）、假 runner、注入客户端优于对宿主 keychain 调用真实 `GetProviderAPIKey`。
-4. **Agent / CLI 包 `TestMain`。** 测试可能加载 AI 配置并探测密钥的包必须在 `TestMain` 设置 `AIT_KEYRING_BACKEND=file`（最好同时使用临时 keyring 目录）。
+1. **需要真实机密 → `t.Skip`。** 会调用真实提供商的集成 / 烟雾测试必须 `t.Skip`（或 `creds.SkipIfNeedsSecrets`），不得向用户提示。
+2. **机密单测 → 仅临时 AppRoot。** 固定临时 `AIT_HOME`（见 `creds.UseFileBackend` 或 `t.Setenv("AIT_HOME", t.TempDir())`），使测试读写该目录下的 `config.yaml` / `session_unlock.yaml`，而不是真实 AppRoot。
+3. **优先 mock。** HTTP 夹具（`mock/testhttp`）、假 runner、注入客户端优于对宿主配置调用真实 `GetProviderAPIKey`。
+4. **Agent / CLI 包测试。** 测试可能加载 AI 配置并探测密钥的包必须隔离 `AIT_HOME`（每个测试或 `TestMain`）。
 
 ## 方案归档
 

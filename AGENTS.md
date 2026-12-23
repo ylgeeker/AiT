@@ -77,7 +77,7 @@ make check-generate
 - `aitssh` **无 AI**：无 `aitssh ai`，无会话内 AI meta。
 - `internal/ait` **不得**直接 import `internal/ssh`、`internal/log`、`internal/host`、`internal/img`；插件执行走 `internal/pkg/tooldispatch`。
 - 产品 Agent Loop：未确认不得向远程 PTY 写入命令；只读命令自动放行。
-- 不得提交密钥、`.env`、或带真实机密的凭据文件。密码不得存进 SQLite。
+- 不得提交密钥、`.env`、带真实 API key 的 `config.yaml`、或 `session_unlock.yaml`。API key 在 `config.yaml`（`ai.providers.<id>.api_key`）；SSH 会话解锁口令在 `<AppRoot>/session_unlock.yaml`。密码不得存进 SQLite。
 - 不得把真实个人主机名、FQDN、SSH 端口或 IP 写入仓库。使用 `*.example.com`、`devhost`、端口 `2222`。
 - 需要真实 API key 的测试必须 `t.Skip`（或 `creds.SkipIfNeedsSecrets`）。
 - 用户未要求时不得提交。提交格式见 [`docs/standards/project.md`](docs/standards/project.md)。

@@ -316,7 +316,7 @@ raw 模式 TTY（`term.MakeRaw` 期间）下 `OPOST/ONLCR` 关闭，bare `\n` �
 | P1 | `AIT_HOME` 覆盖后 DB/config/history 均在同一目录 | `TestAppRoot_AITHomeOverride` |
 | P2 | Linux 默认 `ConfigDir()==DataDir()` | `TestConfigDir_EqualsDataDir` |
 | P3 | legacy `~/.config/ait/config.yaml` 自动迁移 | `TestConfigLoad_MigratesLegacyConfig` |
-| P4 | `HistoryPath`/`DBPath`/`KeyringDir` 均在 AppRoot 下 | `TestHistoryPath_UnderDataDir`、`TestKeyringDir_UnderDataDir` |
+| P4 | `HistoryPath`/`DBPath`/`SessionUnlockPath` 均在 AppRoot 下 | `TestHistoryPath_UnderDataDir`、`TestSessionUnlockPath_UnderDataDir` |
 | P5 | 空 `AIT_HOME` 回退 OS 默认 | `TestAppRoot_EmptyIgnores` |
 | P6 | 迁移后 `Save` 写入 AppRoot | `TestConfigSave_AfterMigration` |
 

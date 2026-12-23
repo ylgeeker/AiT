@@ -11,6 +11,8 @@
 ## ait
 
 - 【Changed】裸 `ait`（以及剥离 `--ai-experimental` 后无剩余 argv）打开工具箱 shell（`ait>`），与 `ait shell` 相同。Agent Loop 仅经 `ait agent` 进入。顶层自由文本（例如 `ait list files`）以及不带 `agent` 的前导 `--plain` 返回未知命令提示，并带 `Try: ait agent`。
+- 【Changed】AI API key 改为读写 `config.yaml` 的 `ai.providers.<id>.api_key`；不再使用 OS keyring / macOS Keychain。已有 keyring 中的密钥需重新 `ait agent config set ai.<provider>.api_key`。
+- 【Changed】SSH 会话解锁口令改为 `<AppRoot>/session_unlock.yaml`。
 
 ## aitvid
 

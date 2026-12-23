@@ -69,6 +69,7 @@ ait.db
 *.db-journal
 repl_history
 keyring/
+session_unlock.yaml
 
 # Editor / IDE
 .vscode/

@@ -25,7 +25,6 @@ import (
 	"github.com/os-artificer/AiT/internal/pkg/ai/provider"
 	"github.com/os-artificer/AiT/internal/pkg/ai/router"
 	"github.com/os-artificer/AiT/internal/pkg/config"
-	"github.com/os-artificer/AiT/internal/pkg/creds"
 	"github.com/os-artificer/AiT/internal/pkg/errhint"
 	"github.com/os-artificer/AiT/internal/pkg/platform"
 )
@@ -63,7 +62,7 @@ func WithHTTPClient(c *http.Client) ClientOption {
 	}
 }
 
-// NewClient builds a multi-provider AI client from cfg and keyring API keys.
+// NewClient builds a multi-provider AI client from cfg and config.yaml API keys.
 func NewClient(cfg *config.Config, opts ...ClientOption) (*Client, error) {
 	var o clientOpts
 	for _, fn := range opts {
@@ -76,13 +75,13 @@ func NewClient(cfg *config.Config, opts ...ClientOption) (*Client, error) {
 		if !cfg.ProviderEnabled(id) {
 			continue
 		}
-		key, err := creds.GetProviderAPIKey(id)
-		if err != nil {
-			continue
-		}
 		pc, ok := cfg.Provider(id)
 		if !ok {
 			pc = config.ProviderConfig{}
+		}
+		key := providerAPIKey(cfg, id)
+		if key == "" {
+			continue
 		}
 		slots[id] = newProviderSlot(id, pc, key, o.httpClient)
 	}

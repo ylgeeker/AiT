@@ -33,14 +33,13 @@ import (
 )
 
 func TestMain(m *testing.M) {
-	_ = os.Setenv("AIT_KEYRING_BACKEND", "file")
 	os.Exit(m.Run())
 }
 
 func testAIEnv(t *testing.T) {
 	t.Helper()
 	t.Setenv("AIT_ALLOW_CUSTOM_AI_URL", "1")
-	t.Setenv("AIT_KEYRING_DIR", t.TempDir())
+	t.Setenv("AIT_HOME", t.TempDir())
 }
 
 func openAISuccessBody(reply string) string {

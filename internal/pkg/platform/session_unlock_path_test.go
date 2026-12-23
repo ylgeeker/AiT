@@ -17,16 +17,15 @@
 package platform
 
 import (
-	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 )
 
-func TestKeyringDir_UnderDataDir(t *testing.T) {
+func TestSessionUnlockPath_UnderDataDir(t *testing.T) {
 	isolatePlatformHome(t)
 
-	dir, err := KeyringDir()
+	path, err := SessionUnlockPath()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -36,22 +35,11 @@ func TestKeyringDir_UnderDataDir(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	want := filepath.Join(data, "keyring")
-	if dir != want {
-		t.Fatalf("KeyringDir=%q want %q", dir, want)
+	want := filepath.Join(data, "session_unlock.yaml")
+	if path != want {
+		t.Fatalf("SessionUnlockPath=%q want %q", path, want)
 	}
-
-	info, err := os.Stat(dir)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !info.IsDir() {
-		t.Fatal("keyring path is not a directory")
-	}
-	if info.Mode().Perm() != 0o700 {
-		t.Fatalf("mode=%o want 0700", info.Mode().Perm())
-	}
-	if !strings.HasPrefix(dir, data) {
-		t.Fatalf("dir %q not under DataDir %q", dir, data)
+	if !strings.HasPrefix(path, data) {
+		t.Fatalf("path %q not under DataDir %q", path, data)
 	}
 }

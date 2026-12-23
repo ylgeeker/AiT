@@ -17,21 +17,17 @@
 package platform
 
 import (
-	"os"
 	"path/filepath"
 )
 
-// KeyringDir returns the encrypted file keyring directory under DataDir, created with mode 0700.
-// Returns the path, or DataDir / MkdirAll errors.
-func KeyringDir() (string, error) {
+// SessionUnlockPath returns the local session unlock YAML path under DataDir.
+// The file stores per-session SSH password or key passphrase material (mode 0600 when written).
+// Returns the path, or a DataDir error.
+func SessionUnlockPath() (string, error) {
 	dir, err := DataDir()
 	if err != nil {
 		return "", err
 	}
 
-	p := filepath.Join(dir, keyringDirName)
-	if err := os.MkdirAll(p, 0o700); err != nil {
-		return "", err
-	}
-	return p, nil
+	return filepath.Join(dir, sessionUnlockFileName), nil
 }

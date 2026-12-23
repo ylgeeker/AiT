@@ -67,6 +67,7 @@ type ProviderConfig struct {
 	APIStyle  string `yaml:"api_style"`
 	BaseURL   string `yaml:"base_url"`
 	Model     string `yaml:"model"`
+	APIKey    string `yaml:"api_key,omitempty"`
 	ModelsDir string `yaml:"models_dir,omitempty"` // Ollama only: host path for OLLAMA_MODELS
 }
 

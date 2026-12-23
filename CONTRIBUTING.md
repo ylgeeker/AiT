@@ -269,8 +269,8 @@ Run `make fmt` after Go changes. `make fmt` does **not** enforce line width ≤1
 ## Dependencies and security
 
 - **Dependencies**: add only when needed; see [`go.mod`](go.mod); avoid large unrelated deps.
-- **Secrets**: API keys and SSH passwords go in the OS keyring ([`internal/pkg/creds`](internal/pkg/creds)).
-- **Do not**: store passwords in SQLite; log secrets; commit `.env` or credential files.
+- **Secrets**: API keys go in `config.yaml` (`ai.providers.<id>.api_key`); SSH session unlock material goes in `<AppRoot>/session_unlock.yaml` ([`internal/pkg/creds`](internal/pkg/creds)).
+- **Do not**: store passwords in SQLite; log secrets; commit `.env`, `config.yaml` with real keys, or credential files.
 - **Development**: use insecure options such as `AIT_SSH_INSECURE=1` only in dev (see [`docs/architecture/aissh.md`](docs/architecture/aissh.md)).
 
 ---
