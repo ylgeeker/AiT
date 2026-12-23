@@ -38,9 +38,9 @@ Go 命令行工具箱，模块路径 `github.com/os-artificer/AiT`。
 | [aihost.md](aihost.md) | `aihost` 实现 |
 | [../guide/aitkeep.md](../guide/aitkeep.md) | `aitkeep` CLI |
 | [aitkeep.md](aitkeep.md) | `aitkeep` 实现 |
-| [AGENTS.md](../../AGENTS.md) | Agent 构建 / 测试 / 布局 |
+| [AGENTS.md](../../AGENTS.md) | 编码 Agent 导读 |
 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | 贡献流程 |
-| [change-acceptance.mdc](../../.cursor/rules/change-acceptance.mdc) | 合并门禁与回归 |
+| [change-acceptance.md](../standards/change-acceptance.md) | 合并门禁与回归 |
 | [testenv-mock.md](testenv-mock.md) | 回环 SSH + HTTP mock |
 | [osport.md](osport.md) | 平台抽象层（PAL / osport / appinit） |
 
@@ -137,7 +137,7 @@ flowchart TB
 2. 应用包组合子命令；共享逻辑进 `internal/pkg`。
 3. `internal/pkg` 不得导入应用包。
 
-`aissh` 细节：[aissh.md#package-layering](aissh.md#package-layering)。Cursor 摘要：[package-layering.mdc](../../.cursor/rules/package-layering.mdc)。
+`aissh` 细节：[aissh.md#package-layering](aissh.md#package-layering)。规范摘要：[cli.md](../standards/cli.md)。
 
 ---
 
@@ -167,8 +167,8 @@ flowchart TB
 | [aihost.md](aihost.md) | `aihost` 布局 |
 | [../guide/aitkeep.md](../guide/aitkeep.md) | `aitkeep` CLI |
 | [aitkeep.md](aitkeep.md) | `aitkeep` 布局 |
-| [AGENTS.md](../../AGENTS.md) | 代码库导读 |
+| [AGENTS.md](../../AGENTS.md) | 编码 Agent 导读 |
 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | 贡献流程 |
-| [change-acceptance.mdc](../../.cursor/rules/change-acceptance.mdc) | 验收清单 |
+| [change-acceptance.md](../standards/change-acceptance.md) | 验收清单 |
 | [testenv-mock.md](testenv-mock.md) | CI 回环 mock |
 | [go.mod](../../go.mod) | 依赖版本 |

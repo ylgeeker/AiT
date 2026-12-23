@@ -70,7 +70,7 @@ ait.db
 repl_history
 keyring/
 
-# Editor / IDE ( .cursor/rules/ is tracked intentionally )
+# Editor / IDE
 .vscode/
 .idea/
 .codebuddy

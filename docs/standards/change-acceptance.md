@@ -1,16 +1,11 @@
----
-description: 代码改动合并前验收门禁；语义不变、全量测试、OA* / AG* / AC-V4* / EX* 不回退
-alwaysApply: true
----
-
 # 代码改动验收规范
 
-所有 Go/CLI 改动合并前**必须**满足本规则。与 [go-structure.mdc](go-structure.mdc)、[code-reuse.mdc](code-reuse.mdc) 冲突时以 go-structure 为准。
+所有 Go/CLI 改动合并前**必须**满足本规则。与 [`go.md`](go.md) 冲突时以 `go.md` 为准。
 
 ## 合并前门禁（全部通过）
 
 ```bash
-make fmt && make vet && make test && make build && make test-cross
+make fmt && make vet && make test && make build && make test-cross && make check-generate
 ```
 
 Agent 完成实现后须实际运行上述命令；失败须修复后再交付，并在回复中说明失败项。
@@ -208,7 +203,7 @@ Agent 完成实现后须实际运行上述命令；失败须修复后再交付�
 | Cobra | 保持 `SilenceUsage`（R3）；hint 替代 inline usage |
 | 排除 | dial/IO/远程 exit 码等纯技术错误不在此模板范围 |
 
-实现约定见 [cli-help.mdc](cli-help.mdc) 与 [`internal/pkg/errhint`](internal/pkg/errhint)。
+实现约定见 [`cli.md`](cli.md) 与 [`internal/pkg/errhint`](../../internal/pkg/errhint)。
 
 ### H* 明细（多行 Hint 模板）
 
@@ -573,7 +568,7 @@ raw 模式 TTY（`term.MakeRaw` 期间）下 `OPOST/ONLCR` 关闭，bare `\n` �
 
 ### MS* 明细（in-repo testenv-mock：SSH+SFTP / HTTP）
 
-Loopback mocks for required external services (no real hosts or personal infra). See [docs/architecture/testenv-mock.md](../../docs/architecture/testenv-mock.md). GitHub Releases stay on `mock/testrelease`.
+Loopback mocks for required external services (no real hosts or personal infra). See [`../architecture/testenv-mock.md`](../architecture/testenv-mock.md). GitHub Releases stay on `mock/testrelease`.
 
 | ID | 验收行为 | 自动化测试 | 手动烟雾 |
 |----|----------|------------|----------|
@@ -889,7 +884,7 @@ Loopback mocks for required external services (no real hosts or personal infra).
 
 ## 验收勾选（PR / Agent 交付）
 
-- [ ] `make fmt && make vet && make test && make build && make test-cross`
+- [ ] `make fmt && make vet && make test && make build && make test-cross && make check-generate`
 - [ ] PL1–PL15：osport / appinit / 能力矩阵（见 **PL\***；AH60 / KP5 Windows 部分已退役）
 - [ ] KP1–KP8：`aitkeep` ping、资源动作、重启预算、单实例、硬帽、CLI、官方插件 `keep`（见 **KP\***）
 - [ ] MS1–MS23：in-repo testenv-mock SSH+HTTP 成功与错误路径 + CI 全量 mock e2e（见 **MS\*** 明细；`docs/architecture/testenv-mock.md`）
@@ -1118,9 +1113,9 @@ aitssh hostA                    # 无 --save
 ## 新功能
 
 - 须附专项验收项（如 A1–A19）并在 PR 中说明
-- 用户可见行为变更须同步 [docs/guide/aissh.md](docs/guide/aissh.md) 或 [docs/guide/ait.md](docs/guide/ait.md)（按工具）
-- package 分层/注册约定变更须同步 [docs/architecture/aissh.md](docs/architecture/aissh.md) / [docs/architecture/ait.md](docs/architecture/ait.md) 与 [package-layering.mdc](package-layering.mdc)
-- CLI 新命令遵守 [cli-help.mdc](cli-help.mdc)
+- 用户可见行为变更须同步 [`../guide/aissh.md`](../guide/aissh.md) 或 [`../guide/ait.md`](../guide/ait.md)（按工具）
+- package 分层/注册约定变更须同步 [`../architecture/aissh.md`](../architecture/aissh.md) / [`../architecture/ait.md`](../architecture/ait.md) 与 [`cli.md`](cli.md)
+- CLI 新命令遵守 [`cli.md`](cli.md)
 
 ### 验收清单维护（新功能实现时强制）
 
@@ -1203,6 +1198,5 @@ aitssh hostA                    # 无 --save
 
 ## 索引
 
-- Go 版式 → [go-structure.mdc](go-structure.mdc)
-- 复用 → [code-reuse.mdc](code-reuse.mdc)
-- CLI help → [cli-help.mdc](cli-help.mdc)
+- Go 版式与复用 → [`go.md`](go.md)
+- CLI help 与包分层 → [`cli.md`](cli.md)

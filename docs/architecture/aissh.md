@@ -29,8 +29,8 @@
 |------|------|
 | [`overview.md`](overview.md) | 工具箱结构 |
 | [`../guide/aissh.md`](../guide/aissh.md) | CLI |
-| [`../../AGENTS.md`](../../AGENTS.md) | 构建 / 测试 / 布局 |
-| [`.cursor/rules/package-layering.mdc`](../../.cursor/rules/package-layering.mdc) | 分层规则摘要（与 [包分层](#包分层) 同步） |
+| [`../../AGENTS.md`](../../AGENTS.md) | 编码 Agent 导读 |
+| [`../standards/cli.md`](../standards/cli.md) | 分层规则摘要（与 [包分层](#包分层) 同步） |
 
 ---
 
@@ -254,7 +254,7 @@ pkg/*                   -> 仅供外部导入的库
 - [ ] `cmd/ssh/main.go` 保持极简
 - [ ] 帮助内容拆分仍为 `helpdoc` 共享 + 每命令 `help.go`
 - [ ] `clihints` Try 行保持单一事实来源
-- [ ] 行为/回归门禁与 [`change-acceptance.mdc`](../../.cursor/rules/change-acceptance.mdc) 对齐
+- [ ] 行为/回归门禁与 [`change-acceptance.md`](../standards/change-acceptance.md) 对齐
 
 ---
 
@@ -663,7 +663,7 @@ CREATE TABLE app_meta (
 | [`overview.md`](overview.md) | AiT 工具箱项目结构 |
 | [`../guide/aissh.md`](../guide/aissh.md) | CLI |
 | [`../guide/ait.md`](../guide/ait.md) / [`ait.md`](ait.md) | Agent Loop 与 `ait agent` |
-| [`../../AGENTS.md`](../../AGENTS.md) | 代码库导向与包职责 |
+| [`../../AGENTS.md`](../../AGENTS.md) | 编码 Agent 导读 |
 | [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) | 开发流程与编码规范 |
 | [`../../README.md`](../../README.md) | 项目概览与安装 |
 | [`../../go.mod`](../../go.mod) | 依赖与模块版本来源 |

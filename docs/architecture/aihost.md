@@ -66,4 +66,4 @@ cmd/host/main.go
 
 ### 验收 ID
 
-见 change-acceptance.mdc：**AH1–AH81**、**HU1–HU20**（`users` / `hostlogin`，含 `--clear`）。
+见 [change-acceptance.md](../standards/change-acceptance.md)：**AH1–AH81**、**HU1–HU20**（`users` / `hostlogin`，含 `--clear`）。

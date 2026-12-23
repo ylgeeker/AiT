@@ -115,6 +115,7 @@ make build
 | Python E2E 测试 | [tests/README.md](tests/README.md) |
 | 仓库内 SSH/HTTP mock | [docs/architecture/testenv-mock.md](docs/architecture/testenv-mock.md) |
 | 贡献指南 | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| 代码布局 | [AGENTS.md](AGENTS.md) |
+| 编码导读 | [AGENTS.md](AGENTS.md) |
+| 仓库规范 | [docs/standards/](docs/standards/) |
 | 行为准则 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 | 变更记录 | [CHANGELOG.md](CHANGELOG.md) |

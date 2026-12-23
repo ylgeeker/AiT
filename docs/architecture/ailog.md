@@ -45,4 +45,4 @@ cmd/log/main.go
 
 ## 验收 ID
 
-见 change-acceptance.mdc：**LG1–LG22**、**PG1–PG3**、**FB1–FB4**、**BI1–BI4**。
+见 [change-acceptance.md](../standards/change-acceptance.md)：**LG1–LG22**、**PG1–PG3**、**FB1–FB4**、**BI1–BI4**。

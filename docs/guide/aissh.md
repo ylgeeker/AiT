@@ -410,6 +410,6 @@ chain 模式：会话内再嵌套 `ssh` 之后的更深一跳。
 | [`../architecture/overview.md`](../architecture/overview.md) | AiT 工具箱项目结构 |
 | [`../architecture/aissh.md`](../architecture/aissh.md) | 包分层、工作流与源码地图 |
 | [`ait.md`](ait.md) | Agent Loop / `ait agent` |
-| [`../../AGENTS.md`](../../AGENTS.md) | 代码库导向与包职责 |
+| [`../../AGENTS.md`](../../AGENTS.md) | 编码 Agent 导读 |
 | [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) | 开发流程与编码规范 |
 | [`../../README.md`](../../README.md) | 项目概览与安装 |
