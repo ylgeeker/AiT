@@ -30,14 +30,12 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const serveShort = "Listen on loopback and serve the online-tools UI"
-
 // New returns the serve Cobra command.
 func New() *cobra.Command {
 	var listen string
 	cmd := &cobra.Command{
 		Use:   webconst.CmdServe,
-		Short: serveShort,
+		Short: webconst.ServeShort,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			parent := cmd.Context()
 			if parent == nil {

@@ -125,6 +125,14 @@ func TestAPI_ListAndUnknown(t *testing.T) {
 	if missing.Code != http.StatusNotFound {
 		t.Fatalf("missing=%d", missing.Code)
 	}
+	missingRun := doReq(t, h, http.MethodPost, "/api/v1/tools/nope/run", "127.0.0.1:8765", "", "application/json", `{"value":"0"}`)
+	if missingRun.Code != http.StatusNotFound {
+		t.Fatalf("missing run=%d", missingRun.Code)
+	}
+	missingPage := doReq(t, h, http.MethodGet, "/tools/nope", "127.0.0.1:8765", "", "", "")
+	if missingPage.Code != http.StatusNotFound {
+		t.Fatalf("missing page=%d", missingPage.Code)
+	}
 }
 
 // TestUI_CatalogAndToolPage covers WT9 HTML routes and JSON fetch contract in app.js.
@@ -141,6 +149,18 @@ func TestUI_CatalogAndToolPage(t *testing.T) {
 	js := doReq(t, h, http.MethodGet, "/static/app.js", "127.0.0.1:8765", "", "", "")
 	if js.Code != http.StatusOK || !strings.Contains(js.Body.String(), "application/json") {
 		t.Fatalf("js=%d", js.Code)
+	}
+	payload := `{"value":"0","from":"unix","timezone":"UTC"}`
+	run := doReq(t, h, http.MethodPost, "/api/v1/tools/time.convert/run", "127.0.0.1:8765", "", "application/json", payload)
+	if run.Code != http.StatusOK {
+		t.Fatalf("run=%d %s", run.Code, run.Body.String())
+	}
+	var result map[string]any
+	if err := json.Unmarshal(run.Body.Bytes(), &result); err != nil {
+		t.Fatal(err)
+	}
+	if result["rfc3339"] != "1970-01-01T00:00:00Z" {
+		t.Fatalf("result=%v", result)
 	}
 }
 
@@ -162,14 +182,16 @@ func TestServe_PrintsBoundURL(t *testing.T) {
 
 	deadline := time.Now().Add(2 * time.Second)
 	for time.Now().Before(deadline) {
-		if strings.Contains(out.String(), "http://"+addr) {
-			cancel()
-			if err := <-done; err != nil {
-				t.Fatal(err)
-			}
-			return
+		if !strings.Contains(out.String(), "http://"+addr) {
+			time.Sleep(20 * time.Millisecond)
+			continue
 		}
-		time.Sleep(20 * time.Millisecond)
+		cancel()
+		err := <-done
+		if err != nil {
+			t.Fatal(err)
+		}
+		return
 	}
 	cancel()
 	t.Fatalf("url log=%q", out.String())

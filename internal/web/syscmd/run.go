@@ -23,6 +23,7 @@ import (
 	"io"
 	"os/exec"
 
+	"github.com/os-artificer/AiT/internal/web/outcap"
 	"github.com/os-artificer/AiT/internal/web/webconst"
 )
 
@@ -58,14 +59,14 @@ func Run(ctx context.Context, name string, slots map[string]string) (Result, err
 		return Result{}, err
 	}
 
-	stdout := newLimitWriter(webconst.MaxOutputBytes)
-	stderr := newLimitWriter(webconst.MaxOutputBytes)
+	stdout := outcap.New(webconst.MaxOutputBytes)
+	stderr := outcap.New(webconst.MaxOutputBytes)
 	cmd := commandFn(ctx, path, args...)
 	cmd.Stdin = emptyStdin()
 	cmd.Stdout = stdout
 	cmd.Stderr = stderr
 	runErr := cmd.Run()
-	out := Result{Stdout: stdout.String(), Stderr: stderr.String(), Truncated: stdout.truncated || stderr.truncated}
+	out := Result{Stdout: stdout.String(), Stderr: stderr.String(), Truncated: stdout.Truncated || stderr.Truncated}
 	if runErr != nil {
 		return out, fmt.Errorf("binary %q failed: %w: %s", name, runErr, out.Stderr)
 	}

@@ -14,34 +14,11 @@
  * limitations under the License.
 **/
 
-package aitrun
+package timeconvert
 
-// limitWriter stores at most max bytes and discards the rest.
-type limitWriter struct {
-	max       int
-	buf       []byte
-	truncated bool
-}
+import "github.com/os-artificer/AiT/internal/web/tool"
 
-func newLimitWriter(max int) *limitWriter {
-	return &limitWriter{max: max}
-}
-
-func (w *limitWriter) Write(p []byte) (int, error) {
-	remain := w.max - len(w.buf)
-	if remain <= 0 {
-		w.truncated = true
-		return len(p), nil
-	}
-	if len(p) > remain {
-		w.buf = append(w.buf, p[:remain]...)
-		w.truncated = true
-		return len(p), nil
-	}
-	w.buf = append(w.buf, p...)
-	return len(p), nil
-}
-
-func (w *limitWriter) String() string {
-	return string(w.buf)
+// New returns the time.convert tool. The caller registers it; this package does not self-register.
+func New() tool.Tool {
+	return converter{}
 }

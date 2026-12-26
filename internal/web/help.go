@@ -28,7 +28,6 @@ import (
 const (
 	rootShort     = "Serve local online tools over loopback HTTP"
 	rootHelpIntro = "Serve registered online tools on a loopback HTTP address."
-	serveShort    = "Listen on loopback and serve the online-tools UI"
 )
 
 // WriteRootHelp prints aitweb --help to w.
@@ -54,5 +53,5 @@ func WriteRootHelp(w io.Writer) error {
 }
 
 func formatRootCommands() string {
-	return fmt.Sprintf("  %-8s %s\n", webconst.CmdServe, serveShort)
+	return fmt.Sprintf("  %-8s %s\n", webconst.CmdServe, webconst.ServeShort)
 }

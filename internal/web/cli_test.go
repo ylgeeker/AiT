@@ -72,6 +72,9 @@ func TestCLI_ServeRejectsNonLoopback(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected listen rejection")
 	}
+	if !strings.Contains(err.Error(), "Try:") {
+		t.Fatalf("err=%v", err)
+	}
 }
 
 func TestCLI_UnknownCommand(t *testing.T) {
@@ -79,5 +82,29 @@ func TestCLI_UnknownCommand(t *testing.T) {
 	err := ExecuteWriters([]string{"nope"}, &out, &errBuf)
 	if err == nil || !strings.Contains(err.Error(), "unknown command") {
 		t.Fatalf("err=%v", err)
+	}
+	msg := err.Error()
+	if !strings.Contains(msg, "Try:") || !strings.Contains(msg, toolname.WebCLI("--help")) || !strings.Contains(msg, toolname.WebCLI("serve")) {
+		t.Fatalf("err=%v", err)
+	}
+}
+
+func TestCLI_Version(t *testing.T) {
+	var out, errBuf bytes.Buffer
+	if err := ExecuteWriters([]string{"version"}, &out, &errBuf); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "Version:") {
+		t.Fatalf("%q", out.String())
+	}
+}
+
+func TestCLI_VersionFlag(t *testing.T) {
+	var out, errBuf bytes.Buffer
+	if err := ExecuteWriters([]string{"-V"}, &out, &errBuf); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "Version:") {
+		t.Fatalf("%q", out.String())
 	}
 }

@@ -27,15 +27,15 @@ import (
 // converter is the registered time.convert tool.
 type converter struct{}
 
-// New returns the time.convert tool. The caller registers it; this package does not self-register.
-func New() tool.Tool {
-	return converter{}
-}
-
+// Spec returns the time.convert catalog and form description.
 func (converter) Spec() tool.Spec {
 	return spec()
 }
 
+// Run converts in["value"] among Unix seconds, Unix milliseconds, RFC3339, and datetime.
+// ctx is unused because conversion is in-process and bounded by the request body.
+// in must contain value; from and timezone are optional.
+// Returns a conversion error when value is empty or unrecognized, from is unknown, or timezone cannot be loaded.
 func (converter) Run(ctx context.Context, in tool.Input) (tool.Result, error) {
 	_ = ctx
 	return convert(in)

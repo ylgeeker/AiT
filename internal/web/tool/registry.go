@@ -28,12 +28,8 @@ type Registry struct {
 	tools map[string]Tool
 }
 
-// NewRegistry returns an empty tool registry.
-func NewRegistry() *Registry {
-	return &Registry{tools: map[string]Tool{}}
-}
-
-// Register adds t. Duplicate IDs and unknown Kind values return an error.
+// Register adds t. t must be non-nil and Spec().ID must be non-empty.
+// Returns an error if t is nil, the tool ID is empty, Kind is not one of the three online-tool kinds, or the ID is already registered.
 func (r *Registry) Register(t Tool) error {
 	if t == nil {
 		return fmt.Errorf("nil tool")
@@ -56,6 +52,7 @@ func (r *Registry) Register(t Tool) error {
 }
 
 // Lookup returns the tool with id.
+// id is the registered tool ID. The second return is false when id is not registered.
 func (r *Registry) Lookup(id string) (Tool, bool) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()

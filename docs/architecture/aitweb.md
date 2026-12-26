@@ -11,6 +11,7 @@ cmd/web/main.go
        → internal/web/tool
        → internal/web/aitrun
        → internal/web/syscmd
+       → internal/web/outcap
        → internal/web/ui
        → helpdoc / errhint / aitplugin / toolname
 ```
@@ -43,7 +44,7 @@ cmd/web/main.go
 4. 在 `tools.RegisterAll` 登记
 5. 补该工具测试
 
-当前注册 `time.convert`、`json.format`、`codec.base64`、`hash.sha256`。`aitrun` 与 `syscmd` 产品白名单为空。两者都传入空 stdin，并截断超过上限的 stdout/stderr。`aitrun` 把目标插件名写入 `AIT_PLUGIN_CMD`。
+当前注册 `time.convert`、`json.format`、`codec.base64`、`hash.sha256`。`aitrun` 与 `syscmd` 产品白名单为空。两者都传入空 stdin，并用 `internal/web/outcap` 截断超过上限的 stdout/stderr。`aitrun` 把目标插件名写入 `AIT_PLUGIN_CMD`。
 
 `GET /` 与 `GET /tools/{id}` 返回同一份壳页面。左侧导航读取 `/api/v1/tools`，右侧按路径显示欢迎说明或 schema 表单。
 

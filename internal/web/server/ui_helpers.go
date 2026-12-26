@@ -14,34 +14,22 @@
  * limitations under the License.
 **/
 
-package syscmd
+package server
 
-// limitWriter stores at most max bytes and discards the rest.
-type limitWriter struct {
-	max       int
-	buf       []byte
-	truncated bool
+import (
+	"io"
+	"net/http"
+
+	"github.com/os-artificer/AiT/internal/web/webconst"
+)
+
+func writeStatic(w http.ResponseWriter, body []byte) {
+	w.Header().Set(webconst.HeaderContentType, contentTypeHTML)
+	_, _ = w.Write(body)
 }
 
-func newLimitWriter(max int) *limitWriter {
-	return &limitWriter{max: max}
-}
-
-func (w *limitWriter) Write(p []byte) (int, error) {
-	remain := w.max - len(w.buf)
-	if remain <= 0 {
-		w.truncated = true
-		return len(p), nil
-	}
-	if len(p) > remain {
-		w.buf = append(w.buf, p[:remain]...)
-		w.truncated = true
-		return len(p), nil
-	}
-	w.buf = append(w.buf, p...)
-	return len(p), nil
-}
-
-func (w *limitWriter) String() string {
-	return string(w.buf)
+func writeHTMLError(w http.ResponseWriter, status int, msg string) {
+	w.Header().Set(webconst.HeaderContentType, contentTypeHTML)
+	w.WriteHeader(status)
+	_, _ = io.WriteString(w, htmlErrorPrefix+msg+htmlErrorSuffix)
 }

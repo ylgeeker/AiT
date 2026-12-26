@@ -26,10 +26,9 @@ import (
 )
 
 const (
-	originNull     = "null"
-	errBadHost     = "host is not loopback"
-	errBadOrigin   = "origin is not a loopback http origin"
-	headerHostName = "Host"
+	originNull   = "null"
+	errBadHost   = "host is not loopback"
+	errBadOrigin = "origin is not a loopback http origin"
 )
 
 func guard(next http.Handler) http.Handler {

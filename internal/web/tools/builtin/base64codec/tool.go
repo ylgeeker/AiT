@@ -26,15 +26,15 @@ import (
 // codec is the registered codec.base64 tool.
 type codec struct{}
 
-// New returns the codec.base64 tool. The caller registers it; this package does not self-register.
-func New() tool.Tool {
-	return codec{}
-}
-
+// Spec returns the codec.base64 catalog and form description.
 func (codec) Spec() tool.Spec {
 	return spec()
 }
 
+// Run encodes or decodes in["value"] with standard Base64.
+// ctx is unused because conversion is in-process and bounded by the request body.
+// in must contain value; mode is optional and defaults to encode.
+// Returns an error when value is empty, decode input is invalid, or mode is unknown.
 func (codec) Run(ctx context.Context, in tool.Input) (tool.Result, error) {
 	_ = ctx
 	return convert(in)

@@ -34,12 +34,6 @@ type Server struct {
 	reg *tool.Registry
 }
 
-// New returns a Server that executes tools from reg.
-// reg must be non-nil and already populated.
-func New(reg *tool.Registry) *Server {
-	return &Server{reg: reg}
-}
-
 // Handler returns the guarded HTTP handler. Tests use this without binding a port.
 func (s *Server) Handler() http.Handler {
 	return guard(s.routes())

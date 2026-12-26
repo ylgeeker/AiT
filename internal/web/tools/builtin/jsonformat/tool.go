@@ -26,15 +26,15 @@ import (
 // formatter is the registered json.format tool.
 type formatter struct{}
 
-// New returns the json.format tool. The caller registers it; this package does not self-register.
-func New() tool.Tool {
-	return formatter{}
-}
-
+// Spec returns the json.format catalog and form description.
 func (formatter) Spec() tool.Spec {
 	return spec()
 }
 
+// Run pretty-prints or minifies in["value"].
+// ctx is unused because formatting is in-process and bounded by the request body.
+// in must contain value; mode is optional and defaults to pretty.
+// Returns an error when value is empty, JSON is invalid, or mode is unknown.
 func (formatter) Run(ctx context.Context, in tool.Input) (tool.Result, error) {
 	_ = ctx
 	return formatJSON(in)

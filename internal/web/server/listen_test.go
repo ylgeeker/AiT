@@ -17,6 +17,7 @@
 package server
 
 import (
+	"net"
 	"testing"
 
 	"github.com/os-artificer/AiT/internal/web/webconst"
@@ -34,5 +35,13 @@ func TestValidateListen_LoopbackOnly(t *testing.T) {
 		if err := ValidateListen(addr); err == nil {
 			t.Fatalf("addr %q must be rejected", addr)
 		}
+	}
+}
+
+func TestPublicURL_IPv6(t *testing.T) {
+	addr := &net.TCPAddr{IP: net.ParseIP(webconst.HostIPv6Loopback), Port: 8765}
+	got := PublicURL(addr)
+	if got != "http://[::1]:8765" {
+		t.Fatalf("url=%q", got)
 	}
 }

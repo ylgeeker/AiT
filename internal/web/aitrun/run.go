@@ -24,6 +24,7 @@ import (
 
 	"github.com/os-artificer/AiT/internal/pkg/aitplugin"
 	"github.com/os-artificer/AiT/internal/pkg/pluginbin"
+	"github.com/os-artificer/AiT/internal/web/outcap"
 	"github.com/os-artificer/AiT/internal/web/webconst"
 )
 
@@ -62,11 +63,11 @@ func Run(ctx context.Context, plugin string, slots map[string]string) (Result, e
 		return Result{}, err
 	}
 
-	stdout := newLimitWriter(webconst.MaxOutputBytes)
-	stderr := newLimitWriter(webconst.MaxOutputBytes)
+	stdout := outcap.New(webconst.MaxOutputBytes)
+	stderr := outcap.New(webconst.MaxOutputBytes)
 	argv := append([]string{found.Manifest.Binary}, args...)
 	runErr := execFn(ctx, found.Path, argv, found.Manifest.Name, emptyStdin(), stdout, stderr)
-	out := Result{Stdout: stdout.String(), Stderr: stderr.String(), Truncated: stdout.truncated || stderr.truncated}
+	out := Result{Stdout: stdout.String(), Stderr: stderr.String(), Truncated: stdout.Truncated || stderr.Truncated}
 	if runErr != nil {
 		return out, fmt.Errorf("plugin %q failed: %w: %s", plugin, runErr, out.Stderr)
 	}

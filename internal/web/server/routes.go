@@ -23,13 +23,15 @@ import (
 )
 
 const (
-	pathRoot     = "/"
-	pathStatic   = "/static/{name}"
-	pathToolPage = "/tools/{id}"
-	pathToolAPI  = "/api/v1/tools/{id}"
-	pathToolRun  = "/api/v1/tools/{id}/run"
-	methodGET    = "GET"
-	methodPOST   = "POST"
+	pathRoot      = "/"
+	pathStatic    = "/static/{name}"
+	pathIDSegment = "{id}"
+	pathRunSuffix = "/run"
+	pathToolPage  = webconst.ToolPagePrefix + pathIDSegment
+	pathToolAPI   = webconst.APIToolsPath + "/" + pathIDSegment
+	pathToolRun   = webconst.APIToolsPath + "/" + pathIDSegment + pathRunSuffix
+	methodGET     = "GET"
+	methodPOST    = "POST"
 )
 
 func (s *Server) routes() http.Handler {

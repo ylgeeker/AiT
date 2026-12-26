@@ -17,7 +17,6 @@
 package server
 
 import (
-	"io"
 	"net/http"
 
 	"github.com/os-artificer/AiT/internal/web/ui"
@@ -63,15 +62,4 @@ func (s *Server) handleToolPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeStatic(w, ui.IndexHTML)
-}
-
-func writeStatic(w http.ResponseWriter, body []byte) {
-	w.Header().Set(webconst.HeaderContentType, contentTypeHTML)
-	_, _ = w.Write(body)
-}
-
-func writeHTMLError(w http.ResponseWriter, status int, msg string) {
-	w.Header().Set(webconst.HeaderContentType, contentTypeHTML)
-	w.WriteHeader(status)
-	_, _ = io.WriteString(w, htmlErrorPrefix+msg+htmlErrorSuffix)
 }

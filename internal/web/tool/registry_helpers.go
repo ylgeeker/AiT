@@ -16,6 +16,11 @@
 
 package tool
 
+// NewRegistry returns an empty tool registry.
+func NewRegistry() *Registry {
+	return &Registry{tools: map[string]Tool{}}
+}
+
 // ValidKind reports whether kind is one of the three online-tool kinds.
 func ValidKind(kind string) bool {
 	switch kind {

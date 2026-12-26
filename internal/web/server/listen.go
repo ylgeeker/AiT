@@ -27,6 +27,8 @@ import (
 const (
 	errListenRequired = "listen address must be 127.0.0.1:<port> or [::1]:<port>"
 	urlPrefix         = "http://"
+	minListenPort     = 1
+	maxListenPort     = 65535
 )
 
 // ValidateListen reports whether addr is a loopback IP plus port.
@@ -41,7 +43,7 @@ func ValidateListen(addr string) error {
 		return fmt.Errorf("%s: got %q", errListenRequired, addr)
 	}
 	n, err := strconv.Atoi(port)
-	if err != nil || n < 1 || n > 65535 {
+	if err != nil || n < minListenPort || n > maxListenPort {
 		return fmt.Errorf("%s: invalid port %q", errListenRequired, port)
 	}
 	return nil

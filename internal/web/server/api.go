@@ -18,12 +18,9 @@ package server
 
 import (
 	"context"
-	"encoding/json"
 	"io"
-	"mime"
 	"net/http"
 
-	"github.com/os-artificer/AiT/internal/web/tool"
 	"github.com/os-artificer/AiT/internal/web/webconst"
 )
 
@@ -31,9 +28,7 @@ const (
 	errUnknownTool   = "unknown tool"
 	errJSONOnly      = "content type must be application/json"
 	errBadJSON       = "invalid JSON body"
-	errMethod        = "method not allowed"
-	jsonErrorKey     = "error"
-	contentTypeJSON  = "application/json; charset=utf-8"
+	contentTypeJSON  = webconst.ContentTypeJSON + "; charset=utf-8"
 	contentTypePlain = "text/plain; charset=utf-8"
 	pathIDKey        = "id"
 )
@@ -86,33 +81,4 @@ func (s *Server) handleRunTool(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, result)
-}
-
-func decodeInput(w http.ResponseWriter, r *http.Request) (tool.Input, error) {
-	r.Body = http.MaxBytesReader(w, r.Body, webconst.MaxBodyBytes)
-	defer r.Body.Close()
-	var in tool.Input
-	dec := json.NewDecoder(r.Body)
-	if err := dec.Decode(&in); err != nil {
-		return nil, err
-	}
-	if in == nil {
-		in = tool.Input{}
-	}
-	return in, nil
-}
-
-func jsonContentType(header string) bool {
-	media, _, err := mime.ParseMediaType(header)
-	return err == nil && media == webconst.ContentTypeJSON
-}
-
-func writeJSON(w http.ResponseWriter, status int, v any) {
-	w.Header().Set(webconst.HeaderContentType, contentTypeJSON)
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(v)
-}
-
-func writeAPIError(w http.ResponseWriter, status int, msg string) {
-	writeJSON(w, status, errorBody{Error: msg})
 }

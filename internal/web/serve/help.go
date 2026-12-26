@@ -30,7 +30,7 @@ const serveHelpFlags = "  --listen string   HTTP listen address (default " + web
 // w receives the help body. Returns a write error from the underlying writer.
 func WriteHelp(w io.Writer) error {
 	b := pkghelpdoc.NewBody(w)
-	if err := b.WriteIntro(serveShort); err != nil {
+	if err := b.WriteIntro(webconst.ServeShort); err != nil {
 		return err
 	}
 	if err := b.WriteUsage(toolname.WebCLI("serve [--listen addr]")); err != nil {

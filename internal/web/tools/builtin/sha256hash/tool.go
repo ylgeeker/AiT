@@ -26,15 +26,15 @@ import (
 // hasher is the registered hash.sha256 tool.
 type hasher struct{}
 
-// New returns the hash.sha256 tool. The caller registers it; this package does not self-register.
-func New() tool.Tool {
-	return hasher{}
-}
-
+// Spec returns the hash.sha256 catalog and form description.
 func (hasher) Spec() tool.Spec {
 	return spec()
 }
 
+// Run returns the SHA-256 hex digest of in["value"].
+// ctx is unused because hashing is in-process and bounded by the request body.
+// in must contain a non-empty value.
+// Returns an error when value is missing or empty.
 func (hasher) Run(ctx context.Context, in tool.Input) (tool.Result, error) {
 	_ = ctx
 	return hashText(in)
