@@ -27,5 +27,6 @@ func init() {
 		dataRootKind:  "windows",
 		windowsShell:  true,
 		depsInstallOK: false, // formula OK; executing install unsupported
+		cpuCacheMul:   0,
 	})
 }

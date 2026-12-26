@@ -25,5 +25,7 @@ func init() {
 		defaultEditor:      "vi",
 		dataRootKind:       "darwin",
 		depsInstallOK:      true,
+		cpuCacheMul:        cpuCacheMulBytes,
+		skipInfoFS:         unixInfoSkipFS,
 	})
 }

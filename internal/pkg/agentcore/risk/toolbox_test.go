@@ -24,6 +24,7 @@ func TestClassify_ToolboxRead(t *testing.T) {
 		want Level
 	}{
 		{"host snapshot", Read},
+		{"host info", Read},
 		{"host cpu", Read},
 		{"host proc --limit 5", Read},
 		{"host users", Read},

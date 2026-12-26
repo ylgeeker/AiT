@@ -20,6 +20,7 @@ package all
 import (
 	_ "github.com/os-artificer/AiT/internal/host/cpu"
 	_ "github.com/os-artificer/AiT/internal/host/disk"
+	_ "github.com/os-artificer/AiT/internal/host/info"
 	_ "github.com/os-artificer/AiT/internal/host/mem"
 	_ "github.com/os-artificer/AiT/internal/host/net"
 	_ "github.com/os-artificer/AiT/internal/host/proc"

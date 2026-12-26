@@ -7,7 +7,7 @@ cmd/host/main.go
   → internal/host（包名 aihost：Run、Execute、WriteRootHelp）
        → registry（包装 internal/pkg/subregistry）← OCP 注册
        → top（默认空 argv 路由，且已注册）
-       → cpu / mem / disk / net / proto / proc / users / snapshot / sources / version
+       → info / cpu / mem / disk / net / proto / proc / users / snapshot / sources / version
        → shared（旗标门面；不注册）
   → internal/pkg/hoststats   （Collector、Section、进程排序 / 限制、ListConnections）
   → internal/pkg/hostlogin   （List/Query：session/login/failed；平台 utmp 或命令回退）
@@ -42,6 +42,7 @@ cmd/host/main.go
 ### hoststats
 
 - `Collector.Sample` 填充 `Host`（用户、主机名、OS / arch、内核、CPU 数）、系统 CPU / Mem / Disk / Net / Proto，以及排序后的 `Processes`。
+- `CollectHostInfo` 支撑 `aithost info`：身份来自 `CollectHostIdent`，另采 CPU 型号 / 厂商 / MHz / cache / 物理核、内存 / 交换总量、磁盘挂载与网卡地址。Darwin `cpu.Info()` 返回一条记录；Linux 按逻辑 CPU 返回多条，采集时遍历全部记录并各自保留第一个非空型号、厂商、MHz 与 cache。逻辑核沿用身份里的 `CPUCores`；物理核来自 `cpu.Counts(..., false)`。cache 字节与伪文件系统跳过名单经 `osport.ActiveLeaf()`：`CPUCacheBytes` 与 `SkipInfoFS`。主网卡优先默认路由接口，否则取第一块已启用且非回环、带地址的网卡。人类默认输出是按终端宽度排版的两列或堆叠卡片；`--cpu` / `--mem` / `--disk` / `--net` / `--all` 在卡片后按固定顺序追加分段；`--json` 输出完整清单并忽略分段旗标。磁盘清单跳过叶子上的伪文件系统；默认挂载即使 fstype 被跳过仍保留。
 - `FormatHostHeader` / `WrapHostHeader` 构建仪表盘与全量快照页眉（`USER` / `OS` / `CPU` / `MEM` / `KERNEL` + 日期时间；不含主机名；窄屏换行）。
 - 默认进程排序：CPU% → Mem% → NetRate → DiskIORate；`--sort` 设置主键。
 - `proc` / `snapshot` 的默认 `--limit` 为 10（上限 500）；`top` 默认 `ProcessQuery.All`（全部进程排序），使 `/` 搜索覆盖全表；可选 `--limit` 限制采样（最大 500）。列表模式仍只渲染窗口能容纳的行；搜索 / 详情传 `KeepPIDs`，使冻结行与详情焦点在 live top-N 排序之外仍刷新。
@@ -66,4 +67,4 @@ cmd/host/main.go
 
 ### 验收 ID
 
-见 [change-acceptance.md](../standards/change-acceptance.md)：**AH1–AH81**、**HU1–HU20**（`users` / `hostlogin`，含 `--clear`）。
+见 [change-acceptance.md](../standards/change-acceptance.md)：**AH1–AH100**、**HU1–HU20**（`users` / `hostlogin`，含 `--clear`）。

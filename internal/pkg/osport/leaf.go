@@ -18,17 +18,31 @@ package osport
 
 import (
 	"fmt"
+	"strings"
 	"sync"
 )
+
+// unixInfoSkipFS is the shared Unix skip set for `aithost info` disk inventory.
+var unixInfoSkipFS = map[string]bool{
+	"devfs":    true,
+	"autofs":   true,
+	"proc":     true,
+	"sysfs":    true,
+	"tmpfs":    true,
+	"devtmpfs": true,
+}
 
 // Leaf priority bands for registerLeaf (higher wins).
 const (
 	LeafPriorityFallback = 0
 	LeafPriorityUnix     = 1
 	LeafPriorityGOOS     = 2
+
+	cpuCacheMulKB    = 1024
+	cpuCacheMulBytes = 1
 )
 
-// Leaf holds OS-specific leaf primitives (Paths/Terminal/Process/Release).
+// Leaf holds OS-specific leaf primitives (Paths/Terminal/Process/Release/host-info).
 type Leaf struct {
 	defaultMount       string
 	openSSHMissingHint string
@@ -36,6 +50,8 @@ type Leaf struct {
 	dataRootKind       string // "xdg" | "darwin" | "windows" | "fallback"
 	windowsShell       bool
 	depsInstallOK      bool // local package-manager install supported
+	cpuCacheMul        int
+	skipInfoFS         map[string]bool
 }
 
 type leafEntry struct {
@@ -122,6 +138,24 @@ func (l Leaf) DepsInstallSupported() bool {
 	return l.depsInstallOK
 }
 
+// CPUCacheBytes converts a gopsutil CacheSize value to bytes for this OS.
+// raw is the platform CacheSize; values <= 0 return 0. A zero Leaf returns 0.
+func (l Leaf) CPUCacheBytes(raw int32) uint64 {
+	if raw <= 0 || l.cpuCacheMul <= 0 {
+		return 0
+	}
+	return uint64(raw) * uint64(l.cpuCacheMul)
+}
+
+// SkipInfoFS reports whether fs is omitted from the info disk inventory.
+// fs is matched case-insensitively after trim. A nil skip map returns false.
+func (l Leaf) SkipInfoFS(fs string) bool {
+	if len(l.skipInfoFS) == 0 {
+		return false
+	}
+	return l.skipInfoFS[strings.ToLower(strings.TrimSpace(fs))]
+}
+
 // ErrUnsupportedWrap wraps ErrUnsupported with a capability name.
 func ErrUnsupportedWrap(name string) error {
 	return fmt.Errorf("%w: %s", ErrUnsupported, name)
@@ -134,5 +168,7 @@ func init() {
 		defaultEditor:      "vi",
 		dataRootKind:       "xdg",
 		depsInstallOK:      false,
+		cpuCacheMul:        cpuCacheMulKB,
+		skipInfoFS:         unixInfoSkipFS,
 	})
 }

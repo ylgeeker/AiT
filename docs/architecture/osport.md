@@ -22,6 +22,7 @@ OS 行为实现位于 `osport/os/*`；四门面（`hostlogin` / `logsrc` / `host
 3. **appinit**：`select_<os>.go` 覆盖 `selected`；`MustInit` 逐字段 `Use*`（nil → 门面 unsupported → 领域哨兵）。
 4. **叶子优先级**：`registerLeaf(priority, leaf)`；Unix=1、具体 GOOS=2；与文件顺序无关。
 5. **门面**：只经 Backend / 可选接口（如 `ConnAgeEnricher`）或 `osport.ActiveLeaf()`；不 import `osport/os/*`、`backends`、`appinit`。
+6. **叶子公式**：`DefaultMount` 给出默认磁盘挂载（Unix `/`，Windows `C:\`）。`CPUCacheBytes` 把 gopsutil `CacheSize` 换成字节：Linux / Unix 回退乘 1024，Darwin 按字节，Windows 返回 0。`SkipInfoFS` 判断 `aithost info` 是否跳过该 fstype：Unix 共用 `devfs` / `autofs` / `proc` / `sysfs` / `tmpfs` / `devtmpfs`；Linux 在克隆后再加 `cgroup` / `overlay` 等；Windows 为空。
 
 ## 能力矩阵与缺席哨兵
 

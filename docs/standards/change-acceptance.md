@@ -781,6 +781,25 @@ Loopback mocks for required external services (no real hosts or personal infra).
 | AH79 | help/docs 含 `--port` 示例、CREATED/created_at、默认 TCP | `TestCLI_NetHelp`、`TestWriteHelp_IncludesConn` |
 | AH80 | 进程名 Name 空时 cmdline basename 回退 | `TestProcessDisplayName_Fallback` |
 | AH81 | `net --conn --port` 表头含 CREATED | `TestCLI_NetConnPort` |
+| AH82 | 根 help 列出 `info` | `TestWriteRootHelp`、`TestRegistry_EntriesIncludeTop` |
+| AH83 | 宽 TTY 两列网格两侧字段都缩进在标题下；`Resources` 留在右列原点；六空格间距在该原点之前 | `TestFormatHostInfo_WideTwoColumn` |
+| AH84 | 两列网格放不下时改为堆叠 | `TestFormatHostInfo_Width80` |
+| AH85 | 40 列 TTY 堆叠并折行，且不超过给定宽度 | `TestFormatHostInfo_Width40Wraps` |
+| AH86 | 非 TTY 堆叠且不折行 | `TestFormatHostInfo_NonTTYStackedNoWrap` |
+| AH87 | `--all` 列出 CPU、Memory、Disks、Network，并仍打印摘要卡片 | `TestFormatHostInfo_AllTables`、`TestCLI_InfoAll` |
+| AH88 | `--json` 可解析完整清单，含已采集的新 CPU 字段 | `TestCLI_InfoJSON`、`TestWriteHostInfoJSON_FullInventory` |
+| AH89 | `info --help` 列出 `--cpu` / `--mem` / `--disk` / `--net` / `--all` / `--json` | `TestCLI_InfoHelp` |
+| AH90 | 格式化跳过空字段 | `TestFormatHostInfo_SkipsEmptyFields` |
+| AH91 | `--cpu` 追加 CPU 段并保留摘要卡片 | `TestFormatHostInfo_SectionFlags`、`TestCLI_InfoCPU` |
+| AH92 | `--mem` 追加 RAM，交换总量非零时追加 Swap | `TestFormatHostInfo_SectionFlags`、`TestCLI_InfoMem` |
+| AH93 | `--disk` 追加 Disks，不追加 Network | `TestFormatHostInfo_SectionFlags`、`TestCLI_InfoDisk` |
+| AH94 | `--net` 追加 Network，不追加 Disks | `TestFormatHostInfo_SectionFlags`、`TestCLI_InfoNet` |
+| AH95 | 默认 `info` 仍省略 `RAM`、`Disks`、`Network` | `TestFormatHostInfo_WideTwoColumn`、`TestCLI_Info` |
+| AH96 | `info --help` 说明 `--json` 忽略分段旗标 | `TestCLI_InfoHelp` |
+| AH97 | `--json --disk` 仍解析完整清单 | `TestCLI_InfoJSONDisk` |
+| AH98 | `--cpu --disk` 显示这两段并隐藏 Memory 与 Network | `TestFormatHostInfo_SectionFlags`、`TestCLI_InfoCPUDisk` |
+| AH99 | 当前 OS 的 `CPUCacheBytes` 符合叶子公式；`make test-cross` 编译 linux 与 darwin 叶子 | `TestLeaf_CPUCacheBytes`、merge gate |
+| AH100 | 当前 OS 的 `SkipInfoFS` 跳过该 OS 的伪文件系统；hoststats 在 fstype 为 `proc` 时仍保留 `/` | `TestLeaf_SkipInfoFS`、`TestKeepInfoMount_DefaultProc` |
 
 ### HU* 明细（`aithost users` / `hostlogin`）
 
@@ -889,7 +908,7 @@ Loopback mocks for required external services (no real hosts or personal infra).
 - [ ] KP1–KP8：`aitkeep` ping、资源动作、重启预算、单实例、硬帽、CLI、官方插件 `keep`（见 **KP\***）
 - [ ] MS1–MS23：in-repo testenv-mock SSH+HTTP 成功与错误路径 + CI 全量 mock e2e（见 **MS\*** 明细；`docs/architecture/testenv-mock.md`）
 - [ ] AT* / AP*：`ait` toolbox REPL + 插件发现（见 **AT\*** / **AP\*** 明细；含 **AT30a–f** Tab 首词补全、**AT31–AT48** install/update/upgrade；**OA9–OA10**）
-- [ ] AH1–AH81：`aihost` 主机监控（见 **AH\*** 明细；含 **AH64–AH81** `net --conn`）
+- [ ] AH1–AH100：`aihost` 主机监控（见 **AH\*** 明细；含 **AH64–AH81** `net --conn`、**AH82–AH100** `info`）
 - [ ] HU1–HU20：`aithost users` / `hostlogin`（见 **HU\*** 明细；含 `--clear`）
 - [ ] OA1–OA17：Ops AI Agent 正向（见 **OA\***）；OA14 替代原 R15
 - [ ] OA20–OA25：aitssh 去 AI 负向（`aitssh ai` / `!!` AI / `!ait ai` 移除）
@@ -1149,7 +1168,7 @@ aitssh hostA                    # 无 --save
 | OA* | Ops AI Agent（`ait agent`；正向 OA1–OA17；负向 OA20–OA25） | `TestOpsAI_*`、`TestAissh_AISubtreeRemoved`、`TestMetaScanner_BangBangForwardsPTY`、… |
 | EX* | AI 实验门禁（EX1–EX3 config；EX4+；EX5–EX6/11–12 删） | `TestAIExperimental_*`、`TestOpsAI_ExperimentalDisabled`、`TestAgentcore_NoProductImports` |
 | LG* | `ailog` CLI 查看/搜索系统日志 | `TestWriteRootHelp`、`TestCLI_BuiltinFileSearch`、`TestCLI_SearchRequiresKeyword`、`TestCLI_Sources`、`TestCLI_FollowExpr`、`TestCLI_SearchExprOnly` |
-| AH* | `aihost` 主机监控 CLI / top 仪表盘（含 **AH64–AH81** `net --conn`） | `TestWriteRootHelp`、`TestCLI_Snapshot`、`TestCLI_Proc`、`TestCLI_NetConn`、… |
+| AH* | `aihost` 主机监控 CLI / top 仪表盘（含 **AH64–AH81** `net --conn`、**AH82–AH100** `info`） | `TestWriteRootHelp`、`TestCLI_Snapshot`、`TestCLI_Proc`、`TestCLI_NetConn`、`TestCLI_Info`、… |
 | HU* | `aithost users` / `hostlogin`（session/login/failed + `--clear`） | `TestCLI_UsersHelp`、`TestCLI_UsersClear*`、`TestClearWith_*`、`TestClassify_ToolboxRead`、`TestGuide_UsersPrivilege`、… |
 | AT* / AP* | `ait` toolbox REPL + 插件发现 + install/update/upgrade | `TestExecuteWriters_*`、`TestExecuteLine_*`、`TestWithAbsorbedInterrupt_*`、`TestDiscover_*`、`TestWriteManifest_Builtin`、`TestCompleteFirstToken_*`、`TestReadLine_NilCompleterInsertsTab`、`TestPlan*`、`TestExecute_*`（aitrelease）、`TestExecuteLine_Install*`、`TestWriteManageHelp_*`、`TestOfficialPluginNames_ManifestsAligned` |
 | MS* | in-repo testenv-mock（SSH+SFTP / OpenAI / Ollama / Nominatim）+ CI `test-e2e-mock` | `TestSSH_*`、`TestDial_*`、`TestGetPut_MockRoundtrip`、`TestReverse_Mock*`、`TestFetchTags_Mock*`、`TestAssist_MockHTTP_*`、`TestHTTP_*`、`TestSSH_InteractiveEcho`；pytest `test_mock_ssh.py` / `test_mock_http.py` / `test_connect_flags.py` / `@ssh` against mock |

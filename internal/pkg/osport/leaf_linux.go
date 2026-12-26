@@ -18,12 +18,38 @@
 
 package osport
 
+import "maps"
+
+var linuxInfoSkipExtra = []string{
+	"cgroup",
+	"cgroup2",
+	"overlay",
+	"bpf",
+	"debugfs",
+	"tracefs",
+	"securityfs",
+	"pstore",
+	"configfs",
+	"fusectl",
+	"mqueue",
+	"hugetlbfs",
+	"rpc_pipefs",
+	"nsfs",
+	"binfmt_misc",
+}
+
 func init() {
+	skip := maps.Clone(unixInfoSkipFS)
+	for _, name := range linuxInfoSkipExtra {
+		skip[name] = true
+	}
 	registerLeaf(LeafPriorityGOOS, Leaf{
 		defaultMount:       "/",
 		openSSHMissingHint: "OpenSSH client not found: install openssh-client (e.g. apt install openssh-client)",
 		defaultEditor:      "vi",
 		dataRootKind:       "xdg",
 		depsInstallOK:      true,
+		cpuCacheMul:        cpuCacheMulKB,
+		skipInfoFS:         skip,
 	})
 }

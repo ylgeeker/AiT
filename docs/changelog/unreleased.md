@@ -25,6 +25,9 @@
 
 ## aihost
 
+- 【Added】`aithost info` / `ait host info`：打印静态主机配置（身份、OS、CPU、内存容量、主磁盘与主网卡）。宽 TTY 为两列卡片；窄屏堆叠并折行。`--json` 输出完整清单。
+- 【Changed】`info` 两列卡片右侧字段缩进到 `Resources` 下，与左侧同一对齐规则。
+- 【Changed】`info` 增加可组合的 `--cpu` / `--mem` / `--disk` / `--net`；`--all` 现在展开 CPU、Memory、Disks、Network 四段。`--json` 仍输出完整清单并忽略分段旗标。
 - 【Added】`aithost users`：当前会话、成功登录与失败登录（`--kind session|login|failed|all`；`--user` / `--since` / `--limit` / `--json`）。共享库 `internal/pkg/hostlogin`。读 btmp/Security 常需提权；不打印口令。
 - 【Added】`aithost users --clear`：仅 Linux 截断已存在的 classic wtmp/btmp（须显式 `--kind login|failed|all`；`--force`；禁 session；macOS unsupported；不做 wtmpdb）。
 - 【Added】`aithost net --conn` 列出连接。表上有 PROTO、STATE、LOCAL、REMOTE、PID、PROCESS、AGE 和 CREATED。
