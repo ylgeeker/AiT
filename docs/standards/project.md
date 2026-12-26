@@ -49,7 +49,8 @@ Go CLI 工具箱 **AiT**。二进制：`ait`、`aitssh`、`aitimg`、`aitlog`、
 
 - **类型：** 仅 `feat`、`fix`、`docs`、`refactor`、`test`、`chore`。
 - **主题：** 类型后一句短英文，短句本身以句号结束，然后两个空格，再写 `issue: #` 加十进制编号。整行主题不得在 `#N` 之后再加句号。
-- **Issue：** `#N` 必须是 [`os-artificer/AiT`](https://github.com/os-artificer/AiT) 上已有 issue；一条提交只写一个编号。open 与 closed 均可引用。提交前若不知道编号，先问用户；不得自行编号、自行建 issue 或省略。用 `gh issue view N -R os-artificer/AiT` 确认该 issue 存在。
+- **Issue：** `#N` 必须是 [`os-artificer/AiT`](https://github.com/os-artificer/AiT) 上已有 issue；一条提交只写一个编号。open 与 closed 均可引用。用 `gh issue view N -R os-artificer/AiT` 确认该 issue 存在。
+- **分支名：** 功能分支命名为 `<feature>-<n>`，例如 `aitweb-62`。`<feature>` 为功能名，`<n>` 为末尾十进制 issue 编号。自动写 commit message 时，从当前分支名提取 `#N`。分支名不符合该格式、或提取不到编号时，先问用户；不得自行编号、自行建 issue 或省略。
 - **关联写法：** 主题行只用 `issue: #N`，不用 `Fixes` / `Closes` / `Resolves`。不得用 issue 评论代替主题行。
 - **正文：** 一行或多行，以 `- `（短横线加空格）开头。
 - **Merge** 提交（`Merge …`）除外。

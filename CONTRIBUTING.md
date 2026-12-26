@@ -288,7 +288,8 @@ Use this shape for every commit (merge commits are exempt):
 
 - **Types:** `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
 - **Subject:** one short English sentence ending with a period, then two spaces, then `issue: #` and a decimal issue number. Do not add a period after `#N`.
-- **Issue:** `#N` must be an existing issue on [`os-artificer/AiT`](https://github.com/os-artificer/AiT). Use one number per commit. Open and closed issues may be referenced. If the number is unknown, ask before committing; do not invent, create, or omit it. Confirm with `gh issue view N -R os-artificer/AiT`.
+- **Issue:** `#N` must be an existing issue on [`os-artificer/AiT`](https://github.com/os-artificer/AiT). Use one number per commit. Open and closed issues may be referenced. Confirm with `gh issue view N -R os-artificer/AiT`.
+- **Branch name:** name feature branches `<feature>-<n>`, for example `aitweb-62`. When writing a commit message automatically, take `#N` from the current branch name. If the branch name does not match that shape, ask before committing; do not invent, create, or omit the number.
 - **Linking:** use only `issue: #N` on the subject. Do not use `Fixes`, `Closes`, or `Resolves`. Do not substitute an issue comment for the subject line.
 - **Body:** one or more lines that start with `- ` (dash, then space).
 - GitHub autolinks `#N` only inside the current repository; the number still means an `os-artificer/AiT` issue.
@@ -308,6 +309,7 @@ Canonical rule: [`docs/standards/project.md`](docs/standards/project.md). After 
 - [ ] New/changed Go code follows [`docs/standards/go.md`](docs/standards/go.md) (line width, nesting, godoc, responsibility blank lines)
 - [ ] No unrelated drive-by refactors
 - [ ] No secrets, `.env`, or local credentials committed
+- [ ] Feature branch is named `<feature>-<n>`
 - [ ] Subject includes `issue: #N` for an existing `os-artificer/AiT` issue
 
 ---
