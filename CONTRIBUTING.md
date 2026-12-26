@@ -280,17 +280,20 @@ Run `make fmt` after Go changes. `make fmt` does **not** enforce line width ≤1
 Use this shape for every commit (merge commits are exempt):
 
 ```text
-<type>: <one short English sentence>
+<type>: <one short English sentence>.  issue: #<n>
 
 - <what changed>
 - <what changed>
 ```
 
 - **Types:** `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
-- **Subject:** one short English sentence; no trailing period.
+- **Subject:** one short English sentence ending with a period, then two spaces, then `issue: #` and a decimal issue number. Do not add a period after `#N`.
+- **Issue:** `#N` must be an existing issue on [`os-artificer/AiT`](https://github.com/os-artificer/AiT). Use one number per commit. Open and closed issues may be referenced. If the number is unknown, ask before committing; do not invent, create, or omit it. Confirm with `gh issue view N -R os-artificer/AiT`.
+- **Linking:** use only `issue: #N` on the subject. Do not use `Fixes`, `Closes`, or `Resolves`. Do not substitute an issue comment for the subject line.
 - **Body:** one or more lines that start with `- ` (dash, then space).
+- GitHub autolinks `#N` only inside the current repository; the number still means an `os-artificer/AiT` issue.
 
-Canonical rule: [`docs/standards/project.md`](docs/standards/project.md). After `make install-git-hooks`, `scripts/git-hooks/commit-msg` rejects other shapes and strips Cursor attribution trailers.
+Canonical rule: [`docs/standards/project.md`](docs/standards/project.md). After `make install-git-hooks`, `scripts/git-hooks/commit-msg` rejects other shapes and strips Cursor attribution trailers. The hook checks shape only; it does not verify that the issue exists.
 
 ---
 
@@ -305,6 +308,7 @@ Canonical rule: [`docs/standards/project.md`](docs/standards/project.md). After 
 - [ ] New/changed Go code follows [`docs/standards/go.md`](docs/standards/go.md) (line width, nesting, godoc, responsibility blank lines)
 - [ ] No unrelated drive-by refactors
 - [ ] No secrets, `.env`, or local credentials committed
+- [ ] Subject includes `issue: #N` for an existing `os-artificer/AiT` issue
 
 ---
 

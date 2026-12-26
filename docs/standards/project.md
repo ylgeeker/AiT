@@ -41,25 +41,28 @@ Go CLI 工具箱 **AiT**。二进制：`ait`、`aitssh`、`aitimg`、`aitlog`、
 用户要求提交时，消息格式：
 
 ```text
-<type>: <one short English sentence>
+<type>: <one short English sentence>.  issue: #<n>
 
 - <what changed>
 - <what changed>
 ```
 
 - **类型：** 仅 `feat`、`fix`、`docs`、`refactor`、`test`、`chore`。
-- **主题：** 类型后一句短英文；句末不加句号。
+- **主题：** 类型后一句短英文，短句本身以句号结束，然后两个空格，再写 `issue: #` 加十进制编号。整行主题不得在 `#N` 之后再加句号。
+- **Issue：** `#N` 必须是 [`os-artificer/AiT`](https://github.com/os-artificer/AiT) 上已有 issue；一条提交只写一个编号。open 与 closed 均可引用。提交前若不知道编号，先问用户；不得自行编号、自行建 issue 或省略。用 `gh issue view N -R os-artificer/AiT` 确认该 issue 存在。
+- **关联写法：** 主题行只用 `issue: #N`，不用 `Fixes` / `Closes` / `Resolves`。不得用 issue 评论代替主题行。
 - **正文：** 一行或多行，以 `- `（短横线加空格）开头。
 - **Merge** 提交（`Merge …`）除外。
 - **禁止** Cursor 归属 trailer。
+- GitHub 的 `#N` 自动链接只作用于当前仓库；编号语义仍是 `os-artificer/AiT` 的 issue。
 
-本地 hook（`make install-git-hooks` 之后）：`scripts/git-hooks/commit-msg` 拒绝不符合此形状的消息。
+本地 hook（`make install-git-hooks` 之后）：`scripts/git-hooks/commit-msg` 拒绝不符合此形状的消息。hook 只检查形状，不验证 issue 是否存在。
 
 用 HEREDOC 传入消息：
 
 ```bash
 git commit -m "$(cat <<'EOF'
-feat: add session list number column
+feat: add session list number column.  issue: #62
 
 - Show a 1-based # column in aitssh session --list.
 - Accept pick-by-number in session --load when TTY.
