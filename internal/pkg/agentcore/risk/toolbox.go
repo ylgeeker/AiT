@@ -48,9 +48,18 @@ func ClassifyToolbox(argsLine string) Level {
 		return Read
 	case toolname.SSH, toolname.AITSSH:
 		return classifyAisshToolbox(rest)
+	case toolname.Web, toolname.AITWeb:
+		return classifyWebToolbox(rest)
 	default:
 		return Low
 	}
+}
+
+func classifyWebToolbox(rest string) Level {
+	if rest == "serve" || strings.HasPrefix(rest, "serve ") {
+		return Interactive
+	}
+	return High
 }
 
 func classifyAisshToolbox(rest string) Level {

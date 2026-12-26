@@ -17,6 +17,7 @@
 | [ailog](guide/ailog.md) | 系统日志 |
 | [aihost](guide/aihost.md) | 主机监视 |
 | [aitkeep](guide/aitkeep.md) | 进程监管 |
+| [aitweb](guide/aitweb.md) | 本机在线工具 |
 
 ## 变更记录
 
@@ -34,6 +35,7 @@
 | [ailog](architecture/ailog.md) | `ailog` 实现 |
 | [aihost](architecture/aihost.md) | `aihost` 实现 |
 | [aitkeep](architecture/aitkeep.md) | `aitkeep` 实现 |
+| [aitweb](architecture/aitweb.md) | `aitweb` 实现 |
 | [testenv-mock](architecture/testenv-mock.md) | 仓内回环 SSH/HTTP mock |
 
 ## 仓库规范

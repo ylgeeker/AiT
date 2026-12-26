@@ -2,7 +2,7 @@
 
 ## platform
 
-- 【Added】全仓 PAL：`internal/pkg/osport` + `appinit.MustInit`（6 个 `cmd/*/main`）。领域 Backend（LoginList/LoginClear/Logs/HostMetrics/Supervisor/Limiter）与 Paths/Terminal/Deps 叶子；Linux/macOS 一等，Windows 按矩阵收缩。见 [docs/architecture/osport.md](../architecture/osport.md)。
+- 【Added】全仓 PAL：`internal/pkg/osport` + `appinit.MustInit`（`cmd/*/main`）。领域 Backend（LoginList/LoginClear/Logs/HostMetrics/Supervisor/Limiter）与 Paths/Terminal/Deps 叶子；Linux/macOS 一等，Windows 按矩阵收缩。见 [docs/architecture/osport.md](../architecture/osport.md)。
 - 【Changed】四门面 PAL 收尾：OS 实装仅在 `osport/os/*`（含 logsrc chains/kmsg、hoststats proto/conn_age、keepalive Supervisor→`os/unix` / Limiter→`os/linux`）；门面生产文件零 OS tag（PL7）；缺席 → `ErrLogsUnsupported` / `ErrHostMetricsUnsupported` 等 + CLI Try；删除 Darwin 空 stub。
 - 【Removed】Windows EvtAPI / wevtutil 链（AH60 退役）；keepalive Windows Job Object / named pipe（KP5 Windows 部分退役）。
 - 【Changed】`aithost users` 在不支持的 OS 上对 list 返回专用 Try（`ErrListUnsupported` 短路，不升为 `ErrAllSourcesFailed`）。
@@ -18,6 +18,11 @@
 ## aitvid
 
 - 【Removed】移除官方插件 `aitvid`（`vid`）及 `internal/vid`、`internal/pkg/vidsearch`。
+
+## aitweb
+
+- 【Added】`aitweb serve` 在回环地址提供在线工具页面和 JSON API；首期内置工具为 `time.convert`。
+- 【Changed】在线工具页改为左侧导航加右侧工作区的共用壳，并增加 `json.format`、`codec.base64`、`hash.sha256`。
 
 ## aitkeep
 

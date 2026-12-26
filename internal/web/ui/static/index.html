@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AiT Online Tools</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav" aria-label="Online Tools">
+      <div class="brand">
+        <a href="/" id="brand-link">AiT Online Tools</a>
+        <span>Loopback</span>
+      </div>
+      <label class="filter" for="tool-filter">Filter</label>
+      <input id="tool-filter" type="search" placeholder="Title or id" autocomplete="off">
+      <nav id="tool-nav"></nav>
+    </aside>
+    <main class="workspace">
+      <p class="path" id="page-path">/</p>
+      <div id="home-panel">
+        <h1>Online Tools</h1>
+        <p>Select a tool from the left to open it.</p>
+      </div>
+      <div id="tool-panel" hidden>
+        <h1 id="title">Tool</h1>
+        <p id="description"></p>
+        <form id="tool-form"></form>
+        <pre id="result"></pre>
+      </div>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+  <script>bootShell();</script>
+</body>
+</html>

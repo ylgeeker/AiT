@@ -2,11 +2,11 @@
 
 如何改这个仓库。用户可见行为见 [`docs/guide/`](../guide/)；实现见 [`docs/architecture/`](../architecture/)。
 
-Go CLI 工具箱 **AiT**。二进制：`ait`、`aitssh`、`aitimg`、`aitlog`、`aithost`、`aitkeep`。插件命令：`ssh`、`img`、`log`、`host`、`keep`。模块：`github.com/os-artificer/AiT`。
+Go CLI 工具箱 **AiT**。二进制：`ait`、`aitssh`、`aitimg`、`aitlog`、`aithost`、`aitkeep`、`aitweb`。插件命令：`ssh`、`img`、`log`、`host`、`keep`、`web`。模块：`github.com/os-artificer/AiT`。
 
 ## 命令
 
-- `make build` → `bin/ait`、`bin/aitssh`、`bin/aitimg`、`bin/aitlog`、`bin/aithost`、`bin/aitkeep`，以及 `bin/plugins/<cmd>/`（来自 `./cmd/<tool>`）
+- `make build` → `bin/ait`、`bin/aitssh`、`bin/aitimg`、`bin/aitlog`、`bin/aithost`、`bin/aitkeep`、`bin/aitweb`，以及 `bin/plugins/<cmd>/`（来自 `./cmd/<tool>`）
 - `make test` / `make vet` / `make fmt` — Go 改动后运行
 - 合并前门禁见 [`change-acceptance.md`](change-acceptance.md)
 
@@ -18,6 +18,7 @@ Go CLI 工具箱 **AiT**。二进制：`ait`、`aitssh`、`aitimg`、`aitlog`、
 - `cmd/log`：极简 `main`（`appinit.MustInit` 后 `ailog.Run`；二进制 `aitlog`）
 - `cmd/host`：极简 `main`（`appinit.MustInit` 后 `aihost.Run`；二进制 `aithost`）
 - `cmd/keep`：极简 `main`（`appinit.MustInit` 后 `keepalive.Run`；二进制 `aitkeep`）
+- `cmd/web`：极简 `main`（`appinit.MustInit` 后 `aiweb.Run`；二进制 `aitweb`）
 - `internal/ait`：工具箱 REPL（Go 包 `ait`）；插件发现经 `internal/pkg/aitplugin`；交互式 Agent Loop 经 `internal/ait/agent`
 - `internal/ssh`：应用入口（Go 包 `aissh`；**无 AI 子树**）
 - `pkg/`：仅供外部导入的代码
@@ -118,6 +119,7 @@ git log -1 --format=%B | scripts/git-hooks/strip-cursor-trailers-lib.sh  # 或�
 - `architecture/aiimg.md`
 - `architecture/ailog.md`
 - `architecture/aitkeep.md`
+- `architecture/aitweb.md`
 - `architecture/testenv-mock.md`
 - `guide/ait.md`
 - `guide/aissh.md`
@@ -125,6 +127,7 @@ git log -1 --format=%B | scripts/git-hooks/strip-cursor-trailers-lib.sh  # 或�
 - `guide/aiimg.md`
 - `guide/ailog.md`
 - `guide/aitkeep.md`
+- `guide/aitweb.md`
 - `changelog/unreleased.md`
 - `changelog/v*.md`
 - `standards/project.md`

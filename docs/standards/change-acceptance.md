@@ -55,7 +55,7 @@ Agent 完成实现后须实际运行上述命令；失败须修复后再交付�
 | OA6 | 远程 Capture | `TestOpsAI_RemoteCapture` |
 | OA7 | `DynamicRemote.SetLocal` API；connect teardown 关 Client | `TestDynamicRemote_SetLocal`（agentcore）；connect Run 测例 |
 | OA8 | ops system prompt | `TestSystemPrompt_OpsDomain` |
-| OA9 | OfficialPluginNames 含 `ssh`、`log`、`img`、`host`、`keep` | `TestOfficialPluginNames_ManifestsAligned` |
+| OA9 | OfficialPluginNames 含 `ssh`、`log`、`img`、`host`、`keep`、`web` | `TestOfficialPluginNames_ManifestsAligned` |
 | OA10 | Tab：`ag`→`agent`；`ho`→`host` | `TestCompleteFirstToken_AgentPrefix`、`TestCompleteFirstToken_HoToHost` |
 | OA11 | test-cross 含 cmd/ait | merge gate |
 | OA12 | agentcore 不 import 产品包（v4） | `TestAgentcore_NoProductImports`（= AC-V4-1） |
@@ -889,7 +889,7 @@ Loopback mocks for required external services (no real hosts or personal infra).
 |----|----------|------------|
 | PL1 | 当前 GOOS 的选择文件生效；Set 字段与能力矩阵一致 | `TestAppinit_SelectedSetMatchesMatrix` |
 | PL2 | 门面不 import `osport/os/*`、`osport/backends`、appinit | `TestFacades_ImportBoundaries` |
-| PL3 | `MustInit` Once；6 个 main 调用 | `TestAppinit_MustInitIdempotent`、`TestAppinit_MainsCallMustInit` |
+| PL3 | `MustInit` Once；7 个 main 调用 | `TestAppinit_MustInitIdempotent`、`TestAppinit_MainsCallMustInit` |
 | PL4–PL6 | UseBackend 注入 / unbound / nil→领域哨兵 | `TestUseBackend_NilIsUnsupported`、`TestList_UnboundBackend` |
 | PL7 | 已迁门面无否定式 OS tag 实装（Login OS 文件已删） | hostlogin 无 `list_linux.go` 等 |
 | PL8 | 远端 guest 包不在 osport | `TestOsport_NoRemoteGuestPackages` |
@@ -1176,6 +1176,7 @@ aitssh hostA                    # 无 --save
 | FB* | `ailog` 无外部工具时 builtin 兜底 | `TestResolver_BuiltinNoLookPath`、`TestFileSource_Builtin`、`TestBuildJournalctlArgs` |
 | BI* | `internal/pkg/buildinfo` 三工具 version 共用 | `TestFormat_LdflagsWin`、`TestShort_DevFallback` |
 | KP* | `aitkeep` 常驻与资源限制 | `TestPing_PongAndNotFound`、`TestDecide_MemoryDoesNotThrottle`、`TestWatch_BudgetAndStableReset`、`TestReconcile_StaleGenerationKeepsRunning`、`TestCLI_Manifest` |
+| WT* | `aitweb` 本机在线工具 | `TestValidateListen_LoopbackOnly`、`TestGuard_HostAndOrigin`、`TestRun_JSONContentType`、`TestConvert_UnixRFC3339Datetime`、`TestCLI_HelpExamplesFooter` |
 | AG* | Agent Loop / agentcore（替代 A20–A22；含 AG-7…13 安全门） | `TestExecuteWriters_AgentRoutesLoop`、`TestPolicy_*`、`TestClassify_Chained*`、`TestRunBoundedCapture_*`、`TestWaitContinueOrExit_*`、`TestSetGetKey_AgentCommandTimeout` |
 | AT49 / AT57 | `ait agent`→Loop；顶层自由文本/`--plain`→errhint | `TestExecuteWriters_AgentRoutesLoop`、`TestRoute_UnknownFirstToken`、`TestExecuteWriters_FreeFormUnknown` |
 | AC-V4* | v4 边界（无 aimode；agentcore 无产品 import） | `TestRepo_NoAimodeImport`、`TestAgentcore_NoProductImports` |
@@ -1214,6 +1215,34 @@ aitssh hostA                    # 无 --save
 | KP6 | 无参 help；`serve` 取消后退出；未运行 `status` 为 `ErrDaemonDown`；运行中的 status 含采样；监听失败返回错误 | `TestCLI_NoArgsHelp`、`TestServe_CancelReturns`、`TestCLI_StatusDaemonDown`、`TestFormatStatusLine_Samples`、`TestServe_StatusSample`、`TestServe_BadListen` |
 | KP7 | manifest 含 `"binary": "aitkeep"`；官方插件名含 `keep`；release stub 含 `aitkeep` 且可安装 | `TestCLI_Manifest`、`TestDiscover_OnceCached`、`TestPlanInstall_AllOfficial`、`TestWriteBundleTree_IncludesKeep`、`TestExecute_InstallKeep` |
 | KP8 | `add`/`remove` 读写 yaml；非法名字 `ErrBadName`；调和不重启未变更 unit；过期代际不能把新 unit 写成 stopped | `TestCLI_AddRemove`、`TestUpsert_RoundTrip`、`TestReconcile_LeavesUnchanged`、`TestReconcile_StaleGenerationKeepsRunning` |
+
+### WT* 明细（`aitweb` / 包 `aiweb`）
+
+| ID | 验收行为 | 自动化测试 |
+|----|----------|------------|
+| WT1 | 默认只监听回环 | `TestValidateListen_LoopbackOnly` |
+| WT2 | `--listen` 非回环、主机名或缺少端口时拒绝启动 | `TestValidateListen_LoopbackOnly`、`TestCLI_ServeRejectsNonLoopback` |
+| WT2b | 非回环 `Host` 的请求被拒绝；带端口的回环 Host 可通过 | `TestGuard_HostAndOrigin` |
+| WT2c | `POST .../run` 非 JSON Content-Type 被拒绝；`application/json; charset=utf-8` 可通过 | `TestRun_JSONContentType` |
+| WT2d | 非回环、`https` 或 `null` 的 `Origin` 被拒绝 | `TestGuard_HostAndOrigin` |
+| WT2e | 启动日志打印的 URL 与实际 bind 地址一致 | `TestServe_PrintsBoundURL` |
+| WT3 | 目录 API 只返回已注册工具 | `TestAPI_ListAndUnknown`、`TestRegisterAll_BuiltinOnly` |
+| WT4 | 未注册工具 ID 被拒绝 | `TestAPI_ListAndUnknown` |
+| WT5 | `syscmd` 拒绝白名单外二进制；首期产品白名单为空 | `TestRun_ProductWhitelistEmpty` |
+| WT5b | `aitrun` 拒绝白名单外插件或未发现插件；首期产品白名单为空 | `TestRun_ProductWhitelistEmpty`、`TestRun_RejectsUnknownOrMissing` |
+| WT5c | 已注册工具的 Kind 只能是三类；重复 ID 注册失败 | `TestRegistry_RejectsDuplicateAndBadKind` |
+| WT5d | `aitrun` 与 `syscmd` 使用空 stdin | `TestRun_EmptyStdin` |
+| WT5e | 外部执行输出超过上限时被截断 | `TestRun_TruncatesOutput` |
+| WT6 | `time.convert` 拒绝无法识别的输入 | `TestConvert_RejectsUnknown` |
+| WT7 | `time.convert` 能在 Unix 秒、RFC3339、日期时间之间互转 | `TestConvert_UnixRFC3339Datetime` |
+| WT8 | `time.convert` 按指定时区输出；无时区 datetime 按该时区解释 | `TestConvert_TimezoneAndNaiveDatetime` |
+| WT8b | `auto` 拒绝非 10/13 位纯数字 | `TestConvert_AutoRejectsOtherDigitLengths` |
+| WT8c | RFC3339 按自身偏移解析，不受 `timezone` 改写绝对时刻 | `TestConvert_RFC3339KeepsOwnOffset` |
+| WT9 | 共用壳能列出工具，并用 JSON `fetch` 提交一次 `time.convert` | `TestUI_CatalogAndToolPage` |
+| WT10 | 新增工具只需按 Kind 注册；不必改 HTTP 路由表 | `TestRegisterAll_BuiltinOnly` |
+| WT11 | `cmd/web/main.go` 调用 `appinit.MustInit` | `TestAppinit_MainsCallMustInit` |
+| WT12 | Agent `ExecToolbox` 仍拒绝 `web`；`ClassifyToolbox("web serve")` 不是 Read | `TestExecToolbox_RejectsWeb`、`TestClassify_ToolboxRead` |
+| WT13 | `aitweb --help` 与 `aitweb serve --help` 含 `Usage:`、`Examples:` 与 help 尾注 | `TestCLI_HelpExamplesFooter` |
 
 ## 索引
 

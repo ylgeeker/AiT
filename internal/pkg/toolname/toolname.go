@@ -31,6 +31,8 @@ const (
 	Host = "host"
 	// Keep is the ait keepalive plugin command name.
 	Keep = "keep"
+	// Web is the ait online-tools plugin command name.
+	Web = "web"
 
 	// Agent is the ait agent admin subcommand (ait agent …).
 	Agent = "agent"
@@ -45,6 +47,8 @@ const (
 	AITHost = "aithost"
 	// AITKeep is the shipped keepalive binary basename.
 	AITKeep = "aitkeep"
+	// AITWeb is the shipped online-tools binary basename.
+	AITWeb = "aitweb"
 
 	// MetaPrefix is the in-session SSH meta opener without a trailing space (!ait).
 	MetaPrefix = "!ait"
@@ -105,6 +109,11 @@ func ImgCLI(subcmd string) string {
 // KeepCLI returns the user-visible keepalive prefix: "aitkeep" or "keep" when dispatched via ait, plus optional subcmd.
 func KeepCLI(subcmd string) string {
 	return PluginCLI(AITKeep, Keep, subcmd)
+}
+
+// WebCLI returns the user-visible online-tools prefix: "aitweb" or "web" when dispatched via ait, plus optional subcmd.
+func WebCLI(subcmd string) string {
+	return PluginCLI(AITWeb, Web, subcmd)
 }
 
 // MetaLine returns the in-session SSH meta prefix "!ait" or "!ait <rest>" when rest is non-empty.
